@@ -1,0 +1,3620 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI不难用 · 视频创作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FCF9F4'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='%23B57326' stroke-opacity='0.55' stroke-width='2'/%3E%3Cpolygon points='26,20 46,32 26,44' fill='%23B57326'/%3E%3C/svg%3E" />
+  <style>
+    /* =========================================================
+       视觉设计 Token：沿用抖音站浅暖纸色与深色暖金夜间版
+       ========================================================= */
+    :root {
+      --bg-canvas: #F5F1E9;
+      --bg-surface: #FCF9F4;
+      --bg-surface-hover: #F3EDE3;
+      --bg-inset: #EFEAE0;
+      --bg-card-alt: #F8F4EC;
+      --bg-topbar: rgba(245, 241, 233, 0.9);
+      --bg-accent-node: #FBF2E1;
+      --bg-hover-soft: rgba(31, 28, 24, 0.055);
+      --bg-ghost: rgba(31, 28, 24, 0.03);
+      --bg-ghost-hover: rgba(31, 28, 24, 0.065);
+      --bg-subtle-hover: rgba(31, 28, 24, 0.045);
+      --bg-modal-backdrop: rgba(25, 21, 16, 0.42);
+      --bg-empty: rgba(252, 249, 244, 0.72);
+      --bg-glow: rgba(182, 116, 40, 0.085);
+
+      --border-subtle: rgba(31, 28, 24, 0.09);
+      --border-medium: rgba(31, 28, 24, 0.17);
+      --border-strong: rgba(31, 28, 24, 0.28);
+      --line-flow: rgba(31, 28, 24, 0.24);
+
+      --text-main: #1E1B17;
+      --text-soft: #3B352D;
+      --text-sub: #5E574D;
+      --text-muted: #827A6E;
+      --text-alert: #9C2F2F;
+
+      --accent: #B57326;
+      --accent-hover: #9C601B;
+      --accent-ink: #FFFDF9;
+      --accent-soft: rgba(181, 115, 38, 0.11);
+      --accent-border: rgba(181, 115, 38, 0.42);
+
+      --sage: #2F7A52;
+      --sage-soft: rgba(47, 122, 82, 0.10);
+      --sage-border: rgba(47, 122, 82, 0.32);
+
+      --danger: #C04A4A;
+      --danger-soft: rgba(192, 74, 74, 0.10);
+      --danger-border: rgba(192, 74, 74, 0.34);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+
+      --fs-lg: 18px;
+      --fs-base: 14.5px;
+      --fs-sm: 13px;
+      --fs-xs: 12px;
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+
+      --shadow-card: 0 8px 24px rgba(45, 35, 20, 0.06);
+      --shadow-float: 0 16px 36px rgba(45, 35, 20, 0.12);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 夜间版：深色暖炭黑 */
+    html[data-theme="dark"] {
+      --bg-canvas: #111110;
+      --bg-surface: #191816;
+      --bg-surface-hover: #21201D;
+      --bg-inset: #131211;
+      --bg-card-alt: #1C1A17;
+      --bg-topbar: rgba(17, 17, 16, 0.88);
+      --bg-accent-node: #1F1C17;
+      --bg-hover-soft: rgba(244, 238, 228, 0.06);
+      --bg-ghost: rgba(244, 238, 228, 0.025);
+      --bg-ghost-hover: rgba(244, 238, 228, 0.055);
+      --bg-subtle-hover: rgba(244, 238, 228, 0.04);
+      --bg-modal-backdrop: rgba(8, 8, 7, 0.78);
+      --bg-empty: rgba(25, 24, 22, 0.42);
+      --bg-glow: rgba(226, 174, 110, 0.065);
+
+      --border-subtle: rgba(244, 238, 228, 0.08);
+      --border-medium: rgba(244, 238, 228, 0.16);
+      --border-strong: rgba(244, 238, 228, 0.28);
+      --line-flow: rgba(242, 236, 226, 0.22);
+
+      --text-main: #F2EFE9;
+      --text-soft: #DDD8CE;
+      --text-sub: #A8A298;
+      --text-muted: #868077;
+      --text-alert: #F7C7C7;
+
+      --accent: #E2AE6E;
+      --accent-hover: #EBC088;
+      --accent-ink: #17130E;
+      --accent-soft: rgba(226, 174, 110, 0.11);
+      --accent-border: rgba(226, 174, 110, 0.42);
+
+      --sage: #87B99B;
+      --sage-soft: rgba(135, 185, 155, 0.12);
+      --sage-border: rgba(135, 185, 155, 0.34);
+
+      --danger: #E07B7B;
+      --danger-soft: rgba(224, 123, 123, 0.12);
+      --danger-border: rgba(224, 123, 123, 0.38);
+
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.34);
+      --shadow-float: 0 18px 42px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(ellipse 80% 420px at 50% -120px, var(--bg-glow), transparent 72%);
+      background-repeat: no-repeat;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: var(--fs-base);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* =========================================================
+       顶部警告条 & 导航栏
+       ========================================================= */
+    .storage-alert {
+      display: none;
+      background: var(--danger-soft);
+      border-bottom: 1px solid var(--danger-border);
+      color: var(--text-alert);
+      font-size: var(--fs-sm);
+      padding: 10px 20px;
+      text-align: center;
+    }
+    .storage-alert.show { display: block; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 24px;
+      background: var(--bg-topbar);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .topbar-left {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+    .local-note {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .save-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .local-note.is-error { color: var(--text-alert); }
+    .local-note.is-error .save-dot { background: var(--danger); }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-sub);
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+      white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--text-main); background: var(--bg-hover-soft); }
+    .nav-link-accent { color: var(--accent); }
+    .nav-link-accent:hover { color: var(--accent-hover); background: var(--accent-soft); }
+
+    .theme-toggle {
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      color: var(--text-sub);
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-ghost);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 160ms var(--ease-out);
+    }
+    .theme-toggle:hover { color: var(--text-main); border-color: var(--border-medium); background: var(--bg-ghost-hover); }
+
+    /* =========================================================
+       按钮系统
+       ========================================================= */
+    .btn-primary {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--accent-ink);
+      background: var(--accent);
+      padding: 8px 17px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-outline-accent {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 160ms var(--ease-out);
+    }
+    .btn-outline-accent:hover { background: rgba(181, 115, 38, 0.18); border-color: var(--accent); }
+
+    .btn-ghost {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-sub);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-ghost);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 160ms var(--ease-out);
+    }
+    .btn-ghost:hover { color: var(--text-main); border-color: var(--border-medium); background: var(--bg-ghost-hover); }
+
+    .btn-subtle {
+      font-size: var(--fs-xs);
+      color: var(--text-sub);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 160ms var(--ease-out);
+    }
+    .btn-subtle:hover { color: var(--text-main); border-color: var(--border-medium); background: var(--bg-subtle-hover); }
+    .btn-subtle.is-selected { color: var(--accent); border-color: var(--accent-border); background: var(--accent-soft); }
+
+    .btn-danger-text {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      transition: all 150ms var(--ease-out);
+    }
+    .btn-danger-text:hover { color: var(--danger); background: var(--danger-soft); }
+
+    /* =========================================================
+       主容器（移动端支持顺序重排：先出现当前动作）
+       ========================================================= */
+    .page-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 24px 96px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================
+       1. 我的视频约定 + 紧凑继续入口 (#creedStrip)
+       ========================================================= */
+    .creed-strip {
+      background: linear-gradient(180deg, rgba(181, 115, 38, 0.055) 0%, rgba(181, 115, 38, 0) 65%), var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .creed-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .creed-label {
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+    .creed-main-quote {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.62;
+    }
+    .creed-sub-line {
+      margin-top: 4px;
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+    .continue-bar {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .continue-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .continue-line {
+      font-size: var(--fs-sm);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+    .continue-line strong { color: var(--accent); font-weight: 600; }
+    .continue-last-note {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .continue-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+
+    /* =========================================================
+       2. 左右两张图（桌面 58:42 并排、顶部对齐，严格沿用弧形连线）
+       ========================================================= */
+    .diagrams-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+      gap: 34px;
+      align-items: start;
+      margin-bottom: 34px;
+    }
+    .diagram-col { min-width: 0; }
+    .diagram-heading {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--text-sub);
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+
+    .flow-canvas {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .flow-node {
+      position: relative;
+      width: 100%;
+      text-align: center;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+    button.flow-node:hover {
+      border-color: var(--border-medium);
+      background: var(--bg-surface-hover);
+    }
+    .flow-node-narrow { max-width: 440px; }
+    .flow-node-accent {
+      max-width: 300px;
+      background: var(--bg-accent-node);
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 1px rgba(181, 115, 38, 0.14), var(--shadow-card);
+    }
+    .flow-node-accent .node-title { color: var(--accent); }
+    .flow-node.is-stage-active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(181, 115, 38, 0.22), var(--shadow-card);
+    }
+    .flow-node.is-stage-active .node-title { color: var(--accent); }
+
+    .node-title {
+      font-size: var(--fs-base);
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+    .node-sub {
+      margin-top: 3px;
+      font-size: var(--fs-xs);
+      color: var(--text-sub);
+      line-height: 1.48;
+      text-wrap: balance;
+    }
+
+    .flow-branch-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .flow-branch-row-3 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .flow-branch-row .flow-node,
+    .flow-branch-row-3 .flow-node {
+      max-width: none;
+      padding: 12px 10px;
+    }
+
+    .flow-svg { width: 100%; display: block; overflow: visible; }
+    .flow-svg-branch { height: 30px; }
+    .flow-svg-v { height: 20px; }
+    .flow-line {
+      fill: none;
+      stroke: var(--line-flow);
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+    .flow-arrow { fill: var(--line-flow); }
+
+    /* 右图：三个声音维度 */
+    .voice-dim-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .voice-dim-card {
+      width: 100%;
+      text-align: left;
+      padding: 15px 17px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    .voice-dim-card:hover {
+      border-color: var(--border-medium);
+      background: var(--bg-surface-hover);
+      transform: translateY(-1px);
+    }
+    .voice-dim-card.is-selected {
+      background: var(--bg-accent-node);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(181, 115, 38, 0.2), var(--shadow-card);
+    }
+    .voice-dim-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .voice-dim-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .voice-dim-card.is-selected .voice-dim-name { color: var(--accent); }
+    .voice-dim-tag {
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .voice-dim-tip {
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+    .voice-dim-example {
+      margin-top: 7px;
+      padding-left: 10px;
+      border-left: 2px solid var(--accent-border);
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+    .voice-dim-anchor {
+      margin-top: 6px;
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+    .rhythm-box {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      font-size: var(--fs-sm);
+      color: var(--text-main);
+      font-weight: 500;
+      text-align: center;
+    }
+    .timbre-note {
+      width: 100%;
+      margin-top: 8px;
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    /* =========================================================
+       3. 当前这一条的工作区（讲什么 / 怎么讲 / 看成片 三入口，一次展开一个）
+       ========================================================= */
+    .current-work-section {
+      padding-top: 26px;
+      border-top: 1px solid var(--border-subtle);
+      scroll-margin-top: 74px;
+    }
+    .work-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .work-title-cluster {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .work-heading {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+    .status-select {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      color: var(--accent);
+      outline: none;
+    }
+    .status-select option { background: var(--bg-surface); color: var(--text-main); }
+
+    /* 三格入口（沿用今日精选三格节奏） */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .pillar-tab {
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+      transition: all 160ms var(--ease-out);
+    }
+    .pillar-tab:hover { border-color: var(--border-medium); background: var(--bg-surface-hover); }
+    .pillar-tab.is-active {
+      background: var(--bg-accent-node);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(181, 115, 38, 0.2), var(--shadow-card);
+    }
+    .pillar-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .pillar-tab-name {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .pillar-tab.is-active .pillar-tab-name { color: var(--accent); }
+    .pillar-tab-state {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .pillar-tab-summary {
+      font-size: var(--fs-xs);
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 展开的工作面板 */
+    .workspace-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* 音频对听双列 */
+    .ab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 14px 0;
+    }
+    .audio-card {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 160ms var(--ease-out);
+    }
+    .audio-card.is-dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .audio-card.is-playing {
+      border-color: var(--accent);
+    }
+    .audio-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .audio-role {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .audio-file-label {
+      font-size: var(--fs-xs);
+      color: var(--text-sub);
+    }
+    .audio-player-el {
+      width: 100%;
+      height: 36px;
+    }
+    .audio-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--danger);
+      display: inline-block;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .dim-exp-banner {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      font-size: var(--fs-sm);
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+    .dim-exp-banner strong { color: var(--sage); }
+
+    .prompt-callout {
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-accent-node);
+      border: 1px solid var(--accent-border);
+      margin-bottom: 14px;
+    }
+    .prompt-callout-q {
+      font-size: var(--fs-base);
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .prompt-callout-sub {
+      margin-top: 3px;
+      font-size: var(--fs-xs);
+      color: var(--text-sub);
+    }
+
+    /* 视频播放器 */
+    .video-stage {
+      background: #0D0C0B;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      margin: 12px 0;
+    }
+    .video-stage video {
+      width: 100%;
+      max-height: 460px;
+      display: block;
+      background: #000;
+    }
+
+    /* 表单通用 */
+    .form-group { margin-bottom: 14px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+    .form-label span.opt { font-weight: 400; font-size: var(--fs-xs); color: var(--text-muted); }
+    .input-field, .textarea-field, .select-field {
+      width: 100%;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: var(--fs-base);
+      color: var(--text-main);
+      outline: none;
+    }
+    .input-field:focus, .textarea-field:focus, .select-field:focus { border-color: var(--accent-border); }
+    .textarea-field { resize: vertical; min-height: 82px; line-height: 1.7; }
+    .textarea-script { font-family: var(--font-serif); font-size: 15.5px; line-height: 1.85; min-height: 190px; }
+    .select-field option { background: var(--bg-surface); color: var(--text-main); }
+
+    .divider { height: 1px; background: var(--border-subtle); margin: 18px 0; }
+    .action-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 10px; }
+
+    details.fold-box {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-inset);
+      margin-top: 12px;
+    }
+    details.fold-box summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.fold-box summary::-webkit-details-marker { display: none; }
+    .fold-body { padding: 8px 14px 14px; border-top: 1px solid var(--border-subtle); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-sub);
+      background: var(--bg-ghost);
+    }
+    .pill-accent { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-border); }
+    .pill-sage { color: var(--sage); background: var(--sage-soft); border-color: var(--sage-border); }
+
+    .record-link { color: var(--accent); text-decoration: none; word-break: break-all; }
+    .record-link:hover { text-decoration: underline; }
+
+    /* =========================================================
+       4. 视频墙 (#videoWallSection)
+       ========================================================= */
+    .wall-section {
+      margin-top: 38px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-subtle);
+      scroll-margin-top: 74px;
+    }
+    .wall-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .wall-heading {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .wall-count {
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      margin-left: 8px;
+    }
+    .wall-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .wall-search {
+      width: 220px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 11px;
+      font-size: var(--fs-sm);
+      outline: none;
+    }
+    .wall-search:focus { border-color: var(--accent-border); }
+
+    .wall-quick-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wall-quick-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      color: var(--text-main);
+    }
+    .wall-quick-input::placeholder { color: var(--text-muted); font-family: var(--font-sans); font-size: var(--fs-base); }
+
+    .wall-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .wall-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 14px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 180ms var(--ease-out);
+    }
+    .wall-card:hover { border-color: var(--border-medium); }
+    .wall-card.is-current { border-color: var(--accent); }
+    .wall-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .wall-card-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .wall-card-note {
+      margin-top: 7px;
+      font-size: var(--fs-sm);
+      color: var(--text-sub);
+      line-height: 1.55;
+      word-break: break-word;
+    }
+    .wall-card-next {
+      margin-top: 6px;
+      font-size: var(--fs-xs);
+      color: var(--accent);
+    }
+    .wall-card-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .response-mini {
+      margin-top: 8px;
+      padding: 7px 9px;
+      background: var(--bg-inset);
+      border-radius: var(--radius-sm);
+      font-size: var(--fs-xs);
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+
+    /* =========================================================
+       弹窗 & 大字提词模式
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: var(--bg-modal-backdrop);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: min(680px, 100%);
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-float);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: var(--fs-lg); font-weight: 600; }
+
+    /* 全屏大字提词器 */
+    .prompter-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: #111110;
+      color: #F2EFE9;
+      display: none;
+      flex-direction: column;
+    }
+    .prompter-backdrop.open { display: flex; }
+    .prompter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px 22px;
+      border-bottom: 1px solid rgba(244, 238, 228, 0.14);
+      background: #191816;
+      font-size: var(--fs-sm);
+    }
+    .prompter-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .prompter-stage {
+      flex: 1;
+      overflow-y: auto;
+      padding: 48px max(24px, 14vw) 45vh;
+      font-family: var(--font-serif);
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .confirm-box {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: var(--fs-sm);
+      line-height: 1.65;
+    }
+
+    .exp-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+    }
+    .exp-item-text { font-size: var(--fs-base); color: var(--text-main); line-height: 1.65; white-space: pre-wrap; }
+    .exp-item-meta { margin-top: 6px; font-size: var(--fs-xs); color: var(--text-muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 95;
+      background: #24221F;
+      color: #F2EFE9;
+      border: 1px solid var(--accent-border);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: var(--fs-sm);
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* =========================================================
+       响应式适配：手机单列，先出现当前动作
+       ========================================================= */
+    @media (max-width: 1040px) {
+      .wall-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 920px) {
+      .diagrams-layout { grid-template-columns: 1fr; gap: 28px; }
+      .ab-grid { grid-template-columns: 1fr; }
+      .pillars-grid { grid-template-columns: 1fr; gap: 10px; }
+
+      /* 手机端优先出现约定+主播放动作和当前工作区，流程图顺排其后 */
+      .creed-strip { order: 1; }
+      .current-work-section { order: 2; padding-top: 0; border-top: none; margin-bottom: 28px; }
+      .diagrams-layout { order: 3; padding-top: 24px; border-top: 1px solid var(--border-subtle); }
+      .wall-section { order: 4; margin-top: 10px; }
+    }
+    @media (max-width: 720px) {
+      .topbar { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 16px; }
+      .topbar-left { justify-content: space-between; gap: 8px; }
+      .topbar-right { justify-content: flex-start; gap: 4px; margin-left: -6px; }
+      .nav-link { padding: 5px 8px; }
+      .page-container { padding: 14px 16px 84px; }
+      .workspace-panel { padding: 16px; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .wall-grid { grid-template-columns: 1fr; }
+      .wall-search { width: 100%; }
+      .flow-branch-row-3 { gap: 8px; }
+      .flow-branch-row-3 .flow-node { padding: 10px 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 存储异常提示条 -->
+  <div id="storageAlert" class="storage-alert" role="alert">
+    本地存储写入失败：当前浏览器可能处于隐私模式或空间已满。请及时通过「导出/导入备份」保存记录。
+  </div>
+
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-title">视频创作台</div>
+      <span class="local-note" id="localSaveStatus">
+        <span class="save-dot" aria-hidden="true"></span>
+        <span id="localSaveText">仅保存在当前浏览器（本机）</span>
+      </span>
+    </div>
+    <nav class="topbar-right" aria-label="页面导航">
+      <button type="button" class="nav-link nav-link-accent tabular" id="btnJumpWall">视频墙</button>
+      <button type="button" class="nav-link" id="btnOpenExperience">我的经验</button>
+      <button type="button" class="nav-link" id="btnOpenBackup">导出/导入备份</button>
+      <button type="button" class="theme-toggle" id="btnToggleTheme" aria-label="切换夜间版或白天版">☾ 夜间版</button>
+    </nav>
+  </header>
+
+  <div class="page-container">
+    <!-- 1. 上方「我的视频约定」与继续入口 -->
+    <section class="creed-strip" id="creedStrip" aria-label="我的视频约定与继续入口"></section>
+
+    <!-- 2. 左右两张图（桌面 58:42 并排、顶部对齐） -->
+    <section class="diagrams-layout" aria-label="视频流程与声音维度图">
+      <!-- 左图：一条视频怎么做出来？ -->
+      <div class="diagram-col" id="leftDiagram">
+        <h2 class="diagram-heading">一条视频怎么做出来？</h2>
+        <div class="flow-canvas">
+          <div class="flow-branch-row">
+            <button type="button" class="flow-node" data-flow-stage="what">
+              <div class="node-title">今天读到的原始资料</div>
+            </button>
+            <button type="button" class="flow-node" data-flow-stage="what">
+              <div class="node-title">我亲手试过的事情</div>
+            </button>
+          </div>
+
+          <svg class="flow-svg flow-svg-branch" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true">
+            <path class="flow-line" d="M 147 0 C 147 16, 300 13, 300 28" />
+            <path class="flow-line" d="M 453 0 C 453 16, 300 13, 300 28" />
+            <polygon class="flow-arrow" points="300,30 296,24 304,24" />
+          </svg>
+
+          <button type="button" class="flow-node flow-node-narrow" data-flow-stage="what">
+            <div class="node-title">哪一个细节让人愿意停下来？</div>
+          </button>
+
+          <svg class="flow-svg flow-svg-v" viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true">
+            <line class="flow-line" x1="300" y1="0" x2="300" y2="18" />
+            <polygon class="flow-arrow" points="300,20 296,14 304,14" />
+          </svg>
+
+          <button type="button" class="flow-node flow-node-accent" data-flow-stage="what">
+            <div class="node-title">把一个故事讲给一个人听</div>
+          </button>
+
+          <svg class="flow-svg flow-svg-v" viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true">
+            <line class="flow-line" x1="300" y1="0" x2="300" y2="18" />
+            <polygon class="flow-arrow" points="300,20 296,14 304,14" />
+          </svg>
+
+          <button type="button" class="flow-node flow-node-narrow" data-flow-stage="how" id="flowNodeVoice">
+            <div class="node-title">定口播 · 听一遍</div>
+          </button>
+
+          <svg class="flow-svg flow-svg-branch" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true">
+            <path class="flow-line" d="M 300 0 C 300 15, 96 11, 96 28" />
+            <line class="flow-line" x1="300" y1="0" x2="300" y2="28" />
+            <path class="flow-line" d="M 300 0 C 300 15, 504 11, 504 28" />
+            <polygon class="flow-arrow" points="96,30 92,24 100,24" />
+            <polygon class="flow-arrow" points="300,30 296,24 304,24" />
+            <polygon class="flow-arrow" points="504,30 500,24 508,24" />
+          </svg>
+
+          <div class="flow-branch-row-3">
+            <button type="button" class="flow-node" data-flow-stage="watch">
+              <div class="node-title">真实画面</div>
+              <div class="node-sub">原始报告、产品界面、自己的录屏</div>
+            </button>
+            <button type="button" class="flow-node" data-flow-stage="watch">
+              <div class="node-title">动态图形</div>
+              <div class="node-sub">让看不见的过程动起来，标示意</div>
+            </button>
+            <button type="button" class="flow-node" data-flow-stage="watch">
+              <div class="node-title">动态文字</div>
+              <div class="node-sub">只留下最想让人记住的那句话</div>
+            </button>
+          </div>
+
+          <svg class="flow-svg flow-svg-branch" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true">
+            <path class="flow-line" d="M 96 0 C 96 16, 300 13, 300 28" />
+            <line class="flow-line" x1="300" y1="0" x2="300" y2="28" />
+            <path class="flow-line" d="M 504 0 C 504 16, 300 13, 300 28" />
+            <polygon class="flow-arrow" points="300,30 296,24 304,24" />
+          </svg>
+
+          <button type="button" class="flow-node flow-node-narrow" data-flow-stage="watch" id="flowNodeWatch">
+            <div class="node-title">看完整片</div>
+          </button>
+
+          <svg class="flow-svg flow-svg-v" viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true">
+            <line class="flow-line" x1="300" y1="0" x2="300" y2="18" />
+            <polygon class="flow-arrow" points="300,20 296,14 304,14" />
+          </svg>
+
+          <button type="button" class="flow-node flow-node-narrow" data-flow-stage="publish" id="flowNodePublish">
+            <div class="node-title">发布后，观众记住了什么？</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 右图：这句话，我想怎么讲？ -->
+      <div class="diagram-col" id="rightDiagram">
+        <h2 class="diagram-heading">这句话，我想怎么讲？</h2>
+        <div class="voice-dim-stack" id="voiceDimStack"></div>
+        <div class="rhythm-box">背景快，发现慢；事实快，判断慢；铺垫快，揭晓慢。</div>
+        <div class="timbre-note">区分说话方式和音色：Evan Zhao 是这期的参考音色，三个维度也都可以由我自己来讲。</div>
+      </div>
+    </section>
+
+    <!-- 3. 当前这一条的工作区（讲什么 / 怎么讲 / 看成片，一次只展开一个） -->
+    <section class="current-work-section" id="currentWorkSection" aria-label="当前这一条工作区"></section>
+
+    <!-- 4. 视频墙 -->
+    <section class="wall-section" id="videoWallSection" aria-label="视频墙">
+      <div class="wall-header">
+        <div>
+          <h2 class="wall-heading">视频墙<span class="wall-count" id="wallCountLabel"></span></h2>
+        </div>
+        <div class="wall-tools">
+          <input id="wallSearchInput" type="search" class="wall-search" placeholder="搜索标题、口播或感受…" />
+          <button type="button" class="btn-outline-accent" id="btnAddStandalonePractice">＋ 独立练一句</button>
+        </div>
+      </div>
+
+      <div class="wall-quick-bar">
+        <input id="quickNewVideoInput" type="text" class="wall-quick-input" placeholder="想到一条新视频？只填一句话就能开始…" />
+        <button type="button" class="btn-primary" id="btnQuickCreateVideo">新建视频</button>
+      </div>
+
+      <div id="videoWallBoard"></div>
+    </section>
+  </div>
+
+  <!-- 弹窗：我的经验 -->
+  <div class="modal-backdrop" id="modalExperience" role="dialog" aria-modal="true" aria-label="我的经验">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">我的经验</div>
+        <button type="button" class="btn-subtle" data-close-modal="modalExperience">关闭</button>
+      </div>
+      <div id="experienceModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 弹窗：导出与导入备份 -->
+  <div class="modal-backdrop" id="modalBackup" role="dialog" aria-modal="true" aria-label="导出与导入备份">
+    <div class="modal-box" style="max-width:580px;">
+      <div class="modal-header">
+        <div class="modal-title">导出 / 导入备份（仅保存在本机）</div>
+        <button type="button" class="btn-subtle" data-close-modal="modalBackup">关闭</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-sub); margin-bottom:12px;">
+        所有作品、口播、录音、视频 Blob、经验与约定均仅保存在本机当前浏览器。完整备份可将录音与音频一起打包；恢复前会先校验并预览，拒绝其他站备份且失败不覆盖现有数据。
+      </p>
+      <div id="backupMediaSummary" style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;"></div>
+      <label style="display:inline-flex; align-items:center; gap:7px; font-size:13px; color:var(--text-sub); margin-bottom:12px; cursor:pointer;">
+        <input type="checkbox" id="chkIncludeVideos" />
+        同时打包本地导入的视频文件（MP4 体积较大，仅跨机完整迁移时勾选）
+      </label>
+      <div class="action-row" style="margin-top:0; margin-bottom:14px;">
+        <button type="button" class="btn-primary" id="btnExportFull">导出完整备份（含录音与音频）</button>
+        <button type="button" class="btn-ghost" id="btnExportTextOnly">仅导出文字记录</button>
+        <label class="btn-outline-accent" style="cursor:pointer;">
+          选择备份文件恢复
+          <input type="file" id="inputImportJson" accept=".json,application/json" style="display:none;" />
+        </label>
+      </div>
+      <div id="backupMsg" style="font-size:13px; color:var(--accent); line-height:1.6;"></div>
+      <div id="backupConfirmContainer"></div>
+    </div>
+  </div>
+
+  <!-- 全屏大字提词器 -->
+  <div class="prompter-backdrop" id="prompterOverlay" role="dialog" aria-modal="true" aria-label="大字提词模式">
+    <div class="prompter-bar">
+      <strong id="prompterTitle">大字提词模式</strong>
+      <div class="prompter-controls">
+        <label style="display:inline-flex; align-items:center; gap:6px;">
+          字号 <input type="range" id="prompterFontSize" min="24" max="56" value="36" />
+        </label>
+        <label style="display:inline-flex; align-items:center; gap:6px;">
+          滚动速度 <input type="range" id="prompterSpeed" min="0" max="10" value="3" />
+        </label>
+        <button type="button" class="btn-primary" id="btnPrompterPlay" style="padding:5px 14px;">开始滚动（空格）</button>
+        <button type="button" class="btn-ghost" id="btnPrompterClose" style="color:#F2EFE9; border-color:rgba(244,238,228,0.28);">退出提词</button>
+      </div>
+    </div>
+    <div class="prompter-stage" id="prompterStage"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. 独立常量与声音三维度（与抖音/X站完全隔离）
+         ========================================================= */
+      const APP_ID = 'gpt-video-studio';
+      const APP_NAME = 'AI不难用 · 视频创作台';
+      const SCHEMA_VERSION = 1;
+      const STORAGE_KEY = 'gpt_video_studio_v1';
+      const THEME_KEY = 'gpt_video_studio_theme_v1';
+      const IDB_NAME = 'gpt_video_studio_media_v1';
+      const IDB_STORE = 'blobs';
+
+      const DEFAULT_CREED = {
+        mainQuote: '「像一个比你多用了一段时间 GPT 的朋友，刚刚发现了一件特别有意思的事，忍不住坐下来讲给你听。」',
+        subRule: '一次讲一个故事。开头先给最意外的细节。只用真实画面、动态图形、动态文字。'
+      };
+
+      const VOICE_DIMS = [
+        {
+          key: 'friend',
+          num: '①',
+          name: '清醒的朋友',
+          tip: '刚翻完原始报告，坐在朋友身边指给他看。近一点，松一点，像说给一个人听。',
+          example: '「你看，报告里还写了员工是怎么回的。」',
+          anchor: '参考感觉：Two Minute Papers（收掉夸张赞叹，指着原报告给你看）'
+        },
+        {
+          key: 'observer',
+          num: '②',
+          name: '冷静的观察者',
+          tip: '事实说得短而利落，越荒诞越平静，让观众自己反应。',
+          example: '「那芯片呢？测试还没通过。」',
+          anchor: '参考感觉：WSJ 科技实验短片 / MKBHD（越荒诞说得越短、越平静）'
+        },
+        {
+          key: 'explorer',
+          num: '③',
+          name: '充满好奇心的探索者',
+          tip: '让人听出来，你也很想知道接下来发生了什么。问完等一拍，再揭晓。',
+          example: '「你猜它们在这段时间里干嘛？写诗，作曲。」',
+          anchor: '参考感觉：何同学（带着真实好奇发问，等一拍再揭晓）'
+        }
+      ];
+
+      const VOICE_DIM_MAP = {};
+      VOICE_DIMS.forEach(function (d) { VOICE_DIM_MAP[d.key] = d; });
+
+      const STATUS_LIST = [
+        { key: 'idea', label: '想法' },
+        { key: 'writing', label: '写稿' },
+        { key: 'voicing', label: '试音' },
+        { key: 'producing', label: '制作中' },
+        { key: 'done', label: '已成片' },
+        { key: 'published', label: '已发布' }
+      ];
+      const STATUS_MAP = {};
+      STATUS_LIST.forEach(function (s) { STATUS_MAP[s.key] = s.label; });
+
+      function createEmptyState() {
+        return {
+          appId: APP_ID,
+          schemaVersion: SCHEMA_VERSION,
+          seedImported: false,
+          creed: Object.assign({}, DEFAULT_CREED),
+          videos: [],
+          practices: [],
+          experiences: [],
+          activeVideoId: null,
+          activePillar: 'how', // 'what' | 'how' | 'watch'
+          activeDimension: 'friend',
+          activePracticeId: null
+        };
+      }
+
+      /* =========================================================
+         2. 内存状态 & IndexedDB Blob 媒体仓库
+         ========================================================= */
+      let state = createEmptyState();
+      let isEditingCreed = false;
+      let wallSearchQuery = '';
+      let wallReplyVideoId = null;
+      let expFilterDim = 'all';
+      let pendingImportPayload = null;
+      let loadFailedDoNotOverwrite = false;
+
+      // IndexedDB Blob URL 缓存: mediaId -> { url, name, mime, size, kind }
+      const mediaUrlCache = {};
+      let idbInstance = null;
+
+      // 录音状态
+      let mediaRecorder = null;
+      let recChunks = [];
+      let isRecording = false;
+      let pendingRecordingBlob = null;
+      let pendingRecordingUrl = null;
+      let micErrorMsg = '';
+
+      // 首屏一键直播播放器引用
+      let heroAudioEl = null;
+      let heroIsPlaying = false;
+
+      // 提词器状态
+      let prompterRunning = false;
+      let prompterRaf = null;
+
+      function uid(prefix) {
+        return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function setStorageStatus(ok, customMessage) {
+        const alertEl = document.getElementById('storageAlert');
+        const noteEl = document.getElementById('localSaveStatus');
+        const textEl = document.getElementById('localSaveText');
+        if (alertEl) {
+          if (customMessage) alertEl.textContent = customMessage;
+          alertEl.classList.toggle('show', !ok);
+        }
+        if (noteEl) noteEl.classList.toggle('is-error', !ok);
+        if (textEl) textEl.textContent = ok ? '仅保存在当前浏览器（本机）' : '本地保存异常（已保护旧记录）';
+      }
+
+      function openMediaDB() {
+        return new Promise(function (resolve) {
+          if (!('indexedDB' in window)) { resolve(null); return; }
+          if (idbInstance) { resolve(idbInstance); return; }
+          try {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = function (e) {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+              }
+            };
+            req.onsuccess = function (e) { idbInstance = e.target.result; resolve(idbInstance); };
+            req.onerror = function () { resolve(null); };
+          } catch (e) { resolve(null); }
+        });
+      }
+
+      function idbPutBlob(id, blob, meta) {
+        const m = meta || {};
+        if (mediaUrlCache[id] && mediaUrlCache[id].url) {
+          try { URL.revokeObjectURL(mediaUrlCache[id].url); } catch (e) {}
+        }
+        const objUrl = URL.createObjectURL(blob);
+        mediaUrlCache[id] = {
+          url: objUrl,
+          name: m.name || '媒体文件',
+          mime: blob.type || m.mime || 'application/octet-stream',
+          size: blob.size || 0,
+          kind: m.kind || ((blob.type || '').startsWith('video/') ? 'video' : 'audio')
+        };
+        return openMediaDB().then(function (db) {
+          if (!db) return false;
+          return new Promise(function (resolve) {
+            try {
+              const tx = db.transaction(IDB_STORE, 'readwrite');
+              tx.objectStore(IDB_STORE).put({
+                id: id,
+                blob: blob,
+                name: mediaUrlCache[id].name,
+                mime: mediaUrlCache[id].mime,
+                size: mediaUrlCache[id].size,
+                kind: mediaUrlCache[id].kind,
+                createdAt: Date.now()
+              });
+              tx.oncomplete = function () { resolve(true); };
+              tx.onerror = function () { resolve(false); };
+            } catch (e) { resolve(false); }
+          });
+        });
+      }
+
+      function idbGetAllRecords() {
+        return openMediaDB().then(function (db) {
+          if (!db) return [];
+          return new Promise(function (resolve) {
+            try {
+              const tx = db.transaction(IDB_STORE, 'readonly');
+              const req = tx.objectStore(IDB_STORE).getAll();
+              req.onsuccess = function () { resolve(req.result || []); };
+              req.onerror = function () { resolve([]); };
+            } catch (e) { resolve([]); }
+          });
+        });
+      }
+
+      function idbHydrateCache() {
+        return idbGetAllRecords().then(function (items) {
+          items.forEach(function (item) {
+            if (item && item.id && item.blob instanceof Blob) {
+              if (!mediaUrlCache[item.id]) {
+                mediaUrlCache[item.id] = {
+                  url: URL.createObjectURL(item.blob),
+                  name: item.name || '媒体文件',
+                  mime: item.mime || item.blob.type || 'application/octet-stream',
+                  size: item.size || item.blob.size || 0,
+                  kind: item.kind || ((item.mime || '').startsWith('video/') ? 'video' : 'audio')
+                };
+              }
+            }
+          });
+        });
+      }
+
+      function idbReplaceAllBlobs(records) {
+        Object.keys(mediaUrlCache).forEach(function (k) {
+          try { URL.revokeObjectURL(mediaUrlCache[k].url); } catch (e) {}
+          delete mediaUrlCache[k];
+        });
+        return openMediaDB().then(function (db) {
+          if (!db) return false;
+          return new Promise(function (resolve) {
+            try {
+              const tx = db.transaction(IDB_STORE, 'readwrite');
+              const store = tx.objectStore(IDB_STORE);
+              store.clear();
+              (records || []).forEach(function (rec) {
+                store.put(rec);
+                mediaUrlCache[rec.id] = {
+                  url: URL.createObjectURL(rec.blob),
+                  name: rec.name,
+                  mime: rec.mime,
+                  size: rec.size,
+                  kind: rec.kind
+                };
+              });
+              tx.oncomplete = function () { resolve(true); };
+              tx.onerror = function () { resolve(false); };
+            } catch (e) { resolve(false); }
+          });
+        });
+      }
+
+      /* =========================================================
+         3. 工具函数（安全转义、音频互斥、剪贴板、格式转换）
+         ========================================================= */
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeExternalUrl(url) {
+        if (!url || typeof url !== 'string') return '';
+        const t = url.trim();
+        if (!t) return '';
+        try {
+          const u = new URL(t);
+          if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+        } catch (e) { return ''; }
+        return '';
+      }
+
+      function formatTime(ts) {
+        if (!ts) return '';
+        const d = new Date(ts);
+        return String(d.getMonth() + 1).padStart(2, '0') + '-' +
+          String(d.getDate()).padStart(2, '0') + ' ' +
+          String(d.getHours()).padStart(2, '0') + ':' +
+          String(d.getMinutes()).padStart(2, '0');
+      }
+
+      function formatSeconds(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes) return '0 B';
+        if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { el.classList.remove('show'); }, 2300);
+      }
+
+      function copyText(text, successMsg) {
+        if (!text || !text.trim()) { showToast('内容为空，先写一点吧'); return; }
+        const fallback = function () {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(ok ? (successMsg || '已复制') : '复制失败，请手动选中复制');
+          } catch (e) { showToast('复制失败，请手动选中复制'); }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { showToast(successMsg || '已复制'); }).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      function pauseAllOtherMedia(exceptEl) {
+        document.querySelectorAll('audio, video').forEach(function (el) {
+          if (el !== exceptEl && !el.paused) {
+            try { el.pause(); } catch (e) {}
+          }
+        });
+        if (heroAudioEl && heroAudioEl !== exceptEl && !heroAudioEl.paused) {
+          try { heroAudioEl.pause(); } catch (e) {}
+          heroIsPlaying = false;
+          updateHeroPlayButtonLabel();
+        }
+      }
+
+      function resolveMediaUrl(asset) {
+        if (!asset) return '';
+        if (asset.mediaId && mediaUrlCache[asset.mediaId]) return mediaUrlCache[asset.mediaId].url;
+        if (asset.externalUrl && safeExternalUrl(asset.externalUrl)) return safeExternalUrl(asset.externalUrl);
+        if (asset.seedUrl && /^\.\/local-seed\//.test(asset.seedUrl)) return asset.seedUrl;
+        return '';
+      }
+
+      /* =========================================================
+         4. 状态持久化与首次本地种子包导入（不内嵌私人素材）
+         ========================================================= */
+      function saveState() {
+        if (loadFailedDoNotOverwrite) {
+          setStorageStatus(false, '之前读取本地数据失败，已暂停覆盖保护旧记录。请先从备份恢复。');
+          return false;
+        }
+        try {
+          const payload = Object.assign({}, state, { appId: APP_ID, schemaVersion: SCHEMA_VERSION });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          setStorageStatus(true);
+          return true;
+        } catch (err) {
+          setStorageStatus(false, '本地存储写入失败：当前浏览器可能处于隐私模式或空间已满，请及时导出备份。');
+          return false;
+        }
+      }
+
+      function loadStateFromStorage() {
+        let raw = null;
+        try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) {
+          loadFailedDoNotOverwrite = true;
+          setStorageStatus(false, '无法读取本地存储，已保护旧记录。');
+          return false;
+        }
+        if (!raw) return false;
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.videos)) {
+            throw new Error('Invalid state');
+          }
+          state = Object.assign(createEmptyState(), parsed);
+          if (!state.creed) state.creed = Object.assign({}, DEFAULT_CREED);
+          if (!Array.isArray(state.practices)) state.practices = [];
+          if (!Array.isArray(state.experiences)) state.experiences = [];
+          return true;
+        } catch (err) {
+          loadFailedDoNotOverwrite = true;
+          setStorageStatus(false, '本地数据格式损坏，已保护原始存储未被覆盖；可导入备份恢复。');
+          return true;
+        }
+      }
+
+      function fetchBlobAndStore(mediaId, url, label, mime, kind) {
+        return fetch(url).then(function (resp) {
+          if (!resp.ok) throw new Error('missing ' + url);
+          return resp.blob();
+        }).then(function (blob) {
+          return idbPutBlob(mediaId, blob, { name: label, mime: mime || blob.type, kind: kind });
+        }).catch(function () {
+          return false;
+        });
+      }
+
+      function tryLoadLocalSeedIfEmpty() {
+        // 已有任何真实记录时绝不重复注入示例
+        if (state.seedImported || state.videos.length > 0 || state.practices.length > 0 || state.experiences.length > 0) {
+          return Promise.resolve(false);
+        }
+        // 仅在本地 127.0.0.1 / localhost 环境探测本机私密种子包，避免公开线上产生 404
+        const host = window.location.hostname;
+        if (host !== '127.0.0.1' && host !== 'localhost') {
+          return Promise.resolve(false);
+        }
+        return fetch('./local-seed/seed.json').then(function (resp) {
+          if (!resp.ok) return null;
+          return resp.json();
+        }).then(function (seed) {
+          if (!seed || !seed.video) return false;
+          const now = Date.now();
+          const v = Object.assign({
+            createdAt: now,
+            updatedAt: now,
+            videoVersions: [],
+            activeVideoVersionId: null,
+            fullNarrationAsset: null,
+            responses: [],
+            publishRecords: []
+          }, seed.video);
+
+          if (Array.isArray(seed.videoAssets)) {
+            v.videoVersions = seed.videoAssets.map(function (va) {
+              return {
+                id: va.id,
+                label: va.label,
+                mediaId: va.mediaId,
+                seedUrl: va.url,
+                mime: va.mime,
+                note: va.note || ''
+              };
+            });
+            v.activeVideoVersionId = v.videoVersions[0] ? v.videoVersions[0].id : null;
+          }
+          if (seed.fullNarrationAsset) {
+            v.fullNarrationAsset = {
+              mediaId: seed.fullNarrationAsset.mediaId,
+              label: seed.fullNarrationAsset.label,
+              seedUrl: seed.fullNarrationAsset.url,
+              mime: seed.fullNarrationAsset.mime
+            };
+          }
+
+          const practices = (seed.practices || []).map(function (p, idx) {
+            return {
+              id: p.id,
+              videoId: p.videoId,
+              dimension: p.dimension,
+              excerpt: p.excerpt || '',
+              promptQuestion: p.promptQuestion || '',
+              comparisonNote: p.comparisonNote || '',
+              changedOnly: p.changedOnly || '',
+              preferred: p.preferred || '',
+              nextTimeNote: p.nextTimeNote || '',
+              refAsset: p.refAsset ? {
+                mediaId: p.refAsset.mediaId,
+                label: p.refAsset.label,
+                seedUrl: p.refAsset.url,
+                mime: p.refAsset.mime,
+                durationText: p.refAsset.durationText || ''
+              } : null,
+              myTakes: p.myAsset ? [{
+                id: uid('take'),
+                mediaId: p.myAsset.mediaId,
+                label: p.myAsset.label,
+                seedUrl: p.myAsset.url,
+                mime: p.myAsset.mime,
+                durationText: p.myAsset.durationText || '',
+                createdAt: now
+              }] : [],
+              activeMyTakeIdx: 0,
+              altAssets: (p.altAssets || []).map(function (a) {
+                return {
+                  mediaId: a.mediaId,
+                  label: a.label,
+                  seedUrl: a.url,
+                  mime: a.mime,
+                  durationText: a.durationText || ''
+                };
+              }),
+              createdAt: now + idx,
+              updatedAt: now + idx
+            };
+          });
+
+          state.videos = [v];
+          state.practices = practices;
+          state.activeVideoId = v.id;
+          state.activePillar = 'how';
+          state.activeDimension = 'friend';
+          state.activePracticeId = practices[0] ? practices[0].id : null;
+          state.seedImported = true;
+          saveState();
+
+          // 先将所有练习音频立即存为 Blob 进 IndexedDB，保证刷新与备份可听
+          const audioJobs = [];
+          practices.forEach(function (p) {
+            if (p.refAsset) audioJobs.push(fetchBlobAndStore(p.refAsset.mediaId, p.refAsset.seedUrl, p.refAsset.label, p.refAsset.mime, 'audio'));
+            p.myTakes.forEach(function (t) {
+              audioJobs.push(fetchBlobAndStore(t.mediaId, t.seedUrl, t.label, t.mime, 'audio'));
+            });
+            p.altAssets.forEach(function (a) {
+              audioJobs.push(fetchBlobAndStore(a.mediaId, a.seedUrl, a.label, a.mime, 'audio'));
+            });
+          });
+
+          return Promise.all(audioJobs).then(function () {
+            // 后台温和缓存成片 MP4 与完整旁白进 IndexedDB（不阻塞首屏播放）
+            const heavyJobs = [];
+            if (v.fullNarrationAsset) {
+              heavyJobs.push(fetchBlobAndStore(v.fullNarrationAsset.mediaId, v.fullNarrationAsset.seedUrl, v.fullNarrationAsset.label, v.fullNarrationAsset.mime, 'audio'));
+            }
+            v.videoVersions.forEach(function (vv) {
+              heavyJobs.push(fetchBlobAndStore(vv.mediaId, vv.seedUrl, vv.label, vv.mime, 'video'));
+            });
+            Promise.all(heavyJobs);
+            return true;
+          });
+        }).catch(function () {
+          return false;
+        });
+      }
+
+      /* =========================================================
+         5. 查询辅助函数
+         ========================================================= */
+      function getActiveVideo() {
+        if (!state.activeVideoId) return null;
+        return state.videos.find(function (v) { return v.id === state.activeVideoId; }) || null;
+      }
+
+      function getVideoById(id) {
+        return state.videos.find(function (v) { return v.id === id; }) || null;
+      }
+
+      function getActivePractice() {
+        const video = getActiveVideo();
+        let p = state.practices.find(function (item) { return item.id === state.activePracticeId; });
+        if (p && (!video || p.videoId === video.id || p.videoId === null)) {
+          return p;
+        }
+        // 按当前视频与当前声音维度匹配
+        if (video) {
+          p = state.practices.find(function (item) {
+            return item.videoId === video.id && item.dimension === state.activeDimension;
+          });
+          if (p) { state.activePracticeId = p.id; return p; }
+        }
+        return null;
+      }
+
+      function getLatestExperienceForDim(dimKey) {
+        const list = state.experiences.filter(function (e) { return e.dimension === dimKey; });
+        if (list.length === 0) return null;
+        list.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+        return list[0];
+      }
+
+      function getLastTakeawaySummary(video, practice) {
+        if (practice && practice.nextTimeNote && practice.nextTimeNote.trim()) {
+          return practice.nextTimeNote.trim();
+        }
+        if (video && video.lastTakeaway && video.lastTakeaway.trim()) {
+          return video.lastTakeaway.trim();
+        }
+        const dimExp = getLatestExperienceForDim(state.activeDimension);
+        if (dimExp && dimExp.text) return dimExp.text;
+        return '';
+      }
+
+      function createNewVideoRecord(title) {
+        const now = Date.now();
+        return {
+          id: uid('vid'),
+          title: title.trim(),
+          status: 'idea',
+          published: false,
+          nextStep: '写下最意外的开头细节',
+          lastTakeaway: '',
+          hook: '',
+          hookSuggestion: '',
+          sourceUrl: '',
+          evidence: '',
+          judgment: '',
+          script: '',
+          selectedNarrationName: '',
+          selectedNarrationType: '',
+          reviewNote: '',
+          videoVersions: [],
+          activeVideoVersionId: null,
+          fullNarrationAsset: null,
+          publishRecords: [],
+          responses: [],
+          createdAt: now,
+          updatedAt: now
+        };
+      }
+
+      function createPracticeRecord(videoId, dimKey, excerpt) {
+        const now = Date.now();
+        const dim = VOICE_DIM_MAP[dimKey] || VOICE_DIMS[0];
+        return {
+          id: uid('prac'),
+          videoId: videoId || null,
+          dimension: dim.key,
+          excerpt: excerpt || '',
+          promptQuestion: dim.tip,
+          comparisonNote: '',
+          changedOnly: '',
+          preferred: '',
+          nextTimeNote: '',
+          refAsset: null,
+          myTakes: [],
+          activeMyTakeIdx: 0,
+          altAssets: [],
+          createdAt: now,
+          updatedAt: now
+        };
+      }
+
+      /* =========================================================
+         6. 渲染模块 1：上方「我的视频约定」与直播继续条
+         ========================================================= */
+      function updateHeroPlayButtonLabel() {
+        const btn = document.getElementById('btnHeroPrimary');
+        if (!btn || btn.getAttribute('data-hero-mode') !== 'play') return;
+        const dur = btn.getAttribute('data-hero-dur') || '';
+        btn.textContent = heroIsPlaying
+          ? '❚❚ 暂停参考试听'
+          : ('▶ 先练这一句 · 播放参考' + (dur ? ('（' + dur + '）') : ''));
+      }
+
+      function renderCreedAndContinue() {
+        const el = document.getElementById('creedStrip');
+        if (!el) return;
+        const c = state.creed || DEFAULT_CREED;
+        const video = getActiveVideo();
+        const practice = getActivePractice();
+        const dimObj = VOICE_DIM_MAP[state.activeDimension] || VOICE_DIMS[0];
+        const refUrl = practice && practice.refAsset ? resolveMediaUrl(practice.refAsset) : '';
+        const refDur = practice && practice.refAsset ? (practice.refAsset.durationText || '') : '';
+        const lastHeard = getLastTakeawaySummary(video, practice);
+
+        let creedBodyHtml = '';
+        if (!isEditingCreed) {
+          creedBodyHtml =
+            '<div class="creed-top">' +
+              '<span class="creed-label">我的视频约定</span>' +
+              '<button type="button" class="btn-subtle" id="btnEditCreed">编辑约定</button>' +
+            '</div>' +
+            '<div class="creed-main-quote">' + escapeHtml(c.mainQuote) + '</div>' +
+            '<div class="creed-sub-line">' + escapeHtml(c.subRule) + '</div>';
+        } else {
+          creedBodyHtml =
+            '<div class="creed-top">' +
+              '<span class="creed-label">编辑我的视频约定（自动保存在本机）</span>' +
+              '<button type="button" class="btn-primary" style="padding:5px 12px; font-size:12px;" id="btnDoneCreed">完成</button>' +
+            '</div>' +
+            '<div style="display:flex; flex-direction:column; gap:8px; margin-top:6px;">' +
+              '<textarea id="inputCreedMain" class="textarea-field" style="min-height:62px; font-family:var(--font-serif);">' + escapeHtml(c.mainQuote) + '</textarea>' +
+              '<input id="inputCreedSub" type="text" class="input-field" style="font-size:13px;" value="' + escapeHtml(c.subRule) + '" />' +
+            '</div>';
+        }
+
+        let continueHtml = '';
+        if (video) {
+          const nextStepText = state.activePillar === 'how'
+            ? ('先练这一句（' + dimObj.name + '）')
+            : (video.nextStep || (state.activePillar === 'what' ? '打磨开头与口播' : '看完整片记一秒感受'));
+          const canDirectPlay = state.activePillar === 'how' && Boolean(refUrl);
+
+          continueHtml =
+            '<div class="continue-bar">' +
+              '<div class="continue-info">' +
+                '<div class="continue-line">' +
+                  '正在做 · <strong>' + escapeHtml(video.title) + '</strong>' +
+                  ' <span style="opacity:0.45; margin:0 6px;">｜</span> ' +
+                  '下一步 · ' + escapeHtml(nextStepText) +
+                '</div>' +
+                (lastHeard
+                  ? '<div class="continue-last-note">上次听出：' + escapeHtml(lastHeard) + '</div>'
+                  : '<div class="continue-last-note">点右侧主按钮直接开听，听完写一句感受就能收工。</div>') +
+              '</div>' +
+              '<div class="continue-actions">' +
+                (canDirectPlay
+                  ? '<button type="button" class="btn-primary" id="btnHeroPrimary" data-hero-mode="play" data-hero-dur="' + escapeHtml(refDur) + '">' +
+                      (heroIsPlaying ? '❚❚ 暂停参考试听' : ('▶ 先练这一句 · 播放参考' + (refDur ? ('（' + escapeHtml(refDur) + '）') : ''))) +
+                    '</button>' +
+                    '<button type="button" class="btn-ghost" id="btnHeroJumpWork">去对听与记感受</button>'
+                  : '<button type="button" class="btn-primary" id="btnHeroPrimary" data-hero-mode="continue">继续这条</button>') +
+                '<button type="button" class="btn-subtle" id="btnHeroNewVideo">＋ 新建视频</button>' +
+              '</div>' +
+            '</div>';
+        } else {
+          continueHtml =
+            '<div class="continue-bar">' +
+              '<div class="continue-info">' +
+                '<div class="continue-line">还没有正在做的视频 · 可以直接新建一条，或导入本地音频先练一句声音。</div>' +
+              '</div>' +
+              '<div class="continue-actions">' +
+                '<button type="button" class="btn-primary" id="btnHeroNewVideo">＋ 新建第一条视频</button>' +
+              '</div>' +
+            '</div>';
+        }
+
+        el.innerHTML = creedBodyHtml + continueHtml;
+
+        const btnEdit = document.getElementById('btnEditCreed');
+        if (btnEdit) btnEdit.addEventListener('click', function () { isEditingCreed = true; renderCreedAndContinue(); });
+        const btnDone = document.getElementById('btnDoneCreed');
+        if (btnDone) btnDone.addEventListener('click', function () { isEditingCreed = false; renderCreedAndContinue(); });
+        const inpMain = document.getElementById('inputCreedMain');
+        if (inpMain) inpMain.addEventListener('input', function () { state.creed.mainQuote = inpMain.value; saveState(); });
+        const inpSub = document.getElementById('inputCreedSub');
+        if (inpSub) inpSub.addEventListener('input', function () { state.creed.subRule = inpSub.value; saveState(); });
+
+        const btnHero = document.getElementById('btnHeroPrimary');
+        if (btnHero) {
+          btnHero.addEventListener('click', function () {
+            const mode = btnHero.getAttribute('data-hero-mode');
+            if (mode === 'play' && refUrl) {
+              if (!heroAudioEl) {
+                heroAudioEl = new Audio();
+                heroAudioEl.addEventListener('ended', function () {
+                  heroIsPlaying = false;
+                  updateHeroPlayButtonLabel();
+                });
+                heroAudioEl.addEventListener('pause', function () {
+                  heroIsPlaying = false;
+                  updateHeroPlayButtonLabel();
+                });
+              }
+              if (heroIsPlaying) {
+                heroAudioEl.pause();
+                heroIsPlaying = false;
+                updateHeroPlayButtonLabel();
+              } else {
+                pauseAllOtherMedia(heroAudioEl);
+                if (heroAudioEl.src !== refUrl) heroAudioEl.src = refUrl;
+                heroAudioEl.play().then(function () {
+                  heroIsPlaying = true;
+                  updateHeroPlayButtonLabel();
+                }).catch(function () {
+                  showToast('请点击下方参考播放器开始播放');
+                });
+              }
+            } else {
+              document.getElementById('currentWorkSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        }
+
+        const btnJumpW = document.getElementById('btnHeroJumpWork');
+        if (btnJumpW) {
+          btnJumpW.addEventListener('click', function () {
+            document.getElementById('currentWorkSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+
+        const btnNew = document.getElementById('btnHeroNewVideo');
+        if (btnNew) {
+          btnNew.addEventListener('click', function () {
+            document.getElementById('videoWallSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(function () { document.getElementById('quickNewVideoInput').focus(); }, 220);
+          });
+        }
+      }
+
+      /* =========================================================
+         7. 渲染模块 2：左图高亮 & 右图三维度
+         ========================================================= */
+      function renderDiagrams() {
+        // 左图：仅高亮当前阶段
+        const video = getActiveVideo();
+        let activeStage = state.activePillar;
+        if (video && video.published) activeStage = 'publish';
+        document.querySelectorAll('#leftDiagram [data-flow-stage]').forEach(function (node) {
+          node.classList.remove('is-stage-active');
+        });
+        if (activeStage === 'how') {
+          const el = document.getElementById('flowNodeVoice');
+          if (el) el.classList.add('is-stage-active');
+        } else if (activeStage === 'watch') {
+          const el = document.getElementById('flowNodeWatch');
+          if (el) el.classList.add('is-stage-active');
+        } else if (activeStage === 'publish') {
+          const el = document.getElementById('flowNodePublish');
+          if (el) el.classList.add('is-stage-active');
+        }
+
+        // 右图：严格三个维度
+        const stack = document.getElementById('voiceDimStack');
+        if (!stack) return;
+        stack.innerHTML = VOICE_DIMS.map(function (d) {
+          const isSel = state.activeDimension === d.key;
+          return (
+            '<button type="button" class="voice-dim-card' + (isSel ? ' is-selected' : '') + '" data-select-dim="' + d.key + '" aria-pressed="' + isSel + '">' +
+              '<div class="voice-dim-head">' +
+                '<span class="voice-dim-name">' + escapeHtml(d.num + ' ' + d.name) + '</span>' +
+                (isSel ? '<span class="voice-dim-tag">当前练习</span>' : '') +
+              '</div>' +
+              '<div class="voice-dim-tip">' + escapeHtml(d.tip) + '</div>' +
+              '<div class="voice-dim-example">' + escapeHtml(d.example) + '</div>' +
+              (d.anchor ? '<div class="voice-dim-anchor">' + escapeHtml(d.anchor) + '</div>' : '') +
+            '</button>'
+          );
+        }).join('');
+
+        stack.querySelectorAll('[data-select-dim]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const dimKey = btn.getAttribute('data-select-dim');
+            selectVoiceDimension(dimKey, false);
+          });
+        });
+      }
+
+      function selectVoiceDimension(dimKey, shouldScroll) {
+        if (!VOICE_DIM_MAP[dimKey]) return;
+        pauseAllOtherMedia(null);
+        state.activeDimension = dimKey;
+        state.activePillar = 'how';
+
+        const video = getActiveVideo();
+        const existing = state.practices.find(function (p) {
+          return (video ? p.videoId === video.id : p.videoId === null) && p.dimension === dimKey;
+        });
+        if (existing) {
+          state.activePracticeId = existing.id;
+        } else {
+          const fresh = createPracticeRecord(video ? video.id : null, dimKey, VOICE_DIM_MAP[dimKey].example.replace(/^[「]|[」]$/g, ''));
+          state.practices.unshift(fresh);
+          state.activePracticeId = fresh.id;
+        }
+        saveState();
+        renderCreedAndContinue();
+        renderDiagrams();
+        renderCurrentWork();
+        if (shouldScroll) {
+          document.getElementById('currentWorkSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      /* =========================================================
+         8. 渲染模块 3：当前这一条的工作区（讲什么 / 怎么讲 / 看成片）
+         ========================================================= */
+      function renderCurrentWork() {
+        const container = document.getElementById('currentWorkSection');
+        if (!container) return;
+
+        const video = getActiveVideo();
+        const practice = getActivePractice();
+
+        if (!video && !practice) {
+          container.innerHTML =
+            '<div class="workspace-panel" style="text-align:center; padding:34px 20px;">' +
+              '<div style="font-family:var(--font-serif); font-size:18px; margin-bottom:8px;">还没有选中的视频或声音练习</div>' +
+              '<div style="font-size:13px; color:var(--text-sub); margin-bottom:16px;">在下方「视频墙」填一句话就能新建一条，或点击右图任意维度直接导入音频练声。</div>' +
+              '<button type="button" class="btn-primary" id="btnStartStandaloneEmpty">直接开始一次独立练声</button>' +
+            '</div>';
+          document.getElementById('btnStartStandaloneEmpty').addEventListener('click', function () {
+            selectVoiceDimension('friend', false);
+          });
+          return;
+        }
+
+        const displayTitle = video ? video.title : '独立声音练习（未关联视频）';
+        const activePillar = video ? state.activePillar : 'how';
+        const dimObj = VOICE_DIM_MAP[state.activeDimension] || VOICE_DIMS[0];
+
+        const whatSummary = video
+          ? (video.script.trim() ? ('口播 ' + video.script.trim().length + ' 字 · 可提词/复制') : '写下最意外的开头与口播')
+          : '独立练习模式';
+        const howSummary = dimObj.num + ' ' + dimObj.name + (practice && practice.nextTimeNote.trim() ? (' · ' + practice.nextTimeNote.trim()) : ' · 对听参考与我的尝试');
+        const watchSummary = video
+          ? (video.videoVersions.length > 0 ? ('已附 ' + video.videoVersions.length + ' 版成片 · 可带时间戳记笔记') : '附成片或复制给 Gemini 的制作指令')
+          : '关联作品后可看成片';
+
+        let statusHtml = '';
+        if (video) {
+          statusHtml =
+            '<select id="selectVideoStatus" class="status-select" aria-label="作品进度状态">' +
+              STATUS_LIST.filter(function (s) { return s.key !== 'published' || video.published; }).map(function (s) {
+                const curKey = video.published ? 'published' : video.status;
+                return '<option value="' + s.key + '"' + (curKey === s.key ? ' selected' : '') + '>' + escapeHtml(s.label) + '</option>';
+              }).join('') +
+            '</select>';
+        }
+
+        let panelHtml = '';
+        if (activePillar === 'what' && video) {
+          panelHtml = renderPillarWhatHtml(video);
+        } else if (activePillar === 'watch' && video) {
+          panelHtml = renderPillarWatchHtml(video);
+        } else {
+          panelHtml = renderPillarHowHtml(video, practice);
+        }
+
+        container.innerHTML =
+          '<div class="work-top-bar">' +
+            '<div class="work-title-cluster">' +
+              '<h2 class="work-heading">' + escapeHtml(displayTitle) + '</h2>' +
+              statusHtml +
+              (video && video.selectedNarrationName ? '<span class="pill pill-accent">正式旁白：' + escapeHtml(video.selectedNarrationName) + '</span>' : '') +
+            '</div>' +
+            (video ? '<span style="font-size:12px; color:var(--text-muted);">一次只展开一个环节，其余收起</span>' : '') +
+          '</div>' +
+          '<div class="pillars-grid" role="tablist">' +
+            '<button type="button" role="tab" class="pillar-tab' + (activePillar === 'what' ? ' is-active' : '') + '" data-switch-pillar="what"' + (!video ? ' disabled style="opacity:0.5; cursor:not-allowed;"' : '') + '>' +
+              '<div class="pillar-tab-top"><span class="pillar-tab-name">讲什么</span><span class="pillar-tab-state">' + (activePillar === 'what' ? '展开中' : '点击展开') + '</span></div>' +
+              '<div class="pillar-tab-summary">' + escapeHtml(whatSummary) + '</div>' +
+            '</button>' +
+            '<button type="button" role="tab" class="pillar-tab' + (activePillar === 'how' ? ' is-active' : '') + '" data-switch-pillar="how">' +
+              '<div class="pillar-tab-top"><span class="pillar-tab-name">怎么讲</span><span class="pillar-tab-state">' + (activePillar === 'how' ? '展开中' : '点击展开') + '</span></div>' +
+              '<div class="pillar-tab-summary">' + escapeHtml(howSummary) + '</div>' +
+            '</button>' +
+            '<button type="button" role="tab" class="pillar-tab' + (activePillar === 'watch' ? ' is-active' : '') + '" data-switch-pillar="watch"' + (!video ? ' disabled style="opacity:0.5; cursor:not-allowed;"' : '') + '>' +
+              '<div class="pillar-tab-top"><span class="pillar-tab-name">看成片</span><span class="pillar-tab-state">' + (activePillar === 'watch' ? '展开中' : '点击展开') + '</span></div>' +
+              '<div class="pillar-tab-summary">' + escapeHtml(watchSummary) + '</div>' +
+            '</button>' +
+          '</div>' +
+          '<div class="workspace-panel">' + panelHtml + '</div>';
+
+        bindCurrentWorkEvents(video, practice);
+      }
+
+      /* ---------- 环节 1：讲什么 ---------- */
+      function renderPillarWhatHtml(video) {
+        const safeSrc = safeExternalUrl(video.sourceUrl);
+        return (
+          '<div class="form-row-2">' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="inputVideoTitle">作品标题或一句场景</label>' +
+              '<input id="inputVideoTitle" type="text" class="input-field" value="' + escapeHtml(video.title) + '" />' +
+            '</div>' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="inputVideoNextStep">下一步只做什么<span class="opt">显示在顶部继续栏</span></label>' +
+              '<input id="inputVideoNextStep" type="text" class="input-field" placeholder="例如：把最意外的证据挪到前 5 秒" value="' + escapeHtml(video.nextStep) + '" />' +
+            '</div>' +
+          '</div>' +
+          '<div class="form-group">' +
+            '<label class="form-label" for="inputVideoHook">最吸引人的开头</label>' +
+            '<textarea id="inputVideoHook" class="textarea-field" style="min-height:66px;" placeholder="开头先给最意外的细节…">' + escapeHtml(video.hook) + '</textarea>' +
+            (video.hookSuggestion && video.hookSuggestion.trim()
+              ? '<div style="margin-top:6px; padding:8px 11px; border-radius:7px; background:var(--bg-inset); border:1px dashed var(--border-medium); font-size:12.5px; color:var(--text-sub);">' +
+                  '<strong style="color:var(--accent);">建议开头（非实录）：</strong>' + escapeHtml(video.hookSuggestion) +
+                '</div>'
+              : '') +
+          '</div>' +
+          '<div class="form-group">' +
+            '<div class="form-label">' +
+              '<span>口播稿</span>' +
+              '<div style="display:flex; gap:8px;">' +
+                '<button type="button" class="btn-outline-accent" id="btnCopyScript" style="padding:4px 10px; font-size:12px;">一键复制纯口播稿</button>' +
+                '<button type="button" class="btn-primary" id="btnOpenPrompter" style="padding:4px 11px; font-size:12px;">大字提词模式</button>' +
+              '</div>' +
+            '</div>' +
+            '<textarea id="inputVideoScript" class="textarea-field textarea-script" placeholder="像坐下来给一个朋友讲一件刚发现的有意思的事…">' + escapeHtml(video.script) + '</textarea>' +
+          '</div>' +
+          '<details class="fold-box">' +
+            '<summary><span>原始链接、证据与我的判断（按需展开）</span><span style="font-size:12px;">展开 / 收起</span></summary>' +
+            '<div class="fold-body">' +
+              '<div class="form-group">' +
+                '<label class="form-label" for="inputVideoSourceUrl">原始资料链接' +
+                  (safeSrc ? '<a class="record-link" href="' + escapeHtml(safeSrc) + '" target="_blank" rel="noopener noreferrer">打开原始出处 ↗</a>' : '<span class="opt">选填</span>') +
+                '</label>' +
+                '<input id="inputVideoSourceUrl" type="url" class="input-field" placeholder="https://..." value="' + escapeHtml(video.sourceUrl) + '" />' +
+              '</div>' +
+              '<div class="form-group">' +
+                '<label class="form-label" for="inputVideoEvidence">关键事实与核对证据</label>' +
+                '<textarea id="inputVideoEvidence" class="textarea-field" style="min-height:68px;">' + escapeHtml(video.evidence) + '</textarea>' +
+              '</div>' +
+              '<div class="form-group" style="margin-bottom:0;">' +
+                '<label class="form-label" for="inputVideoJudgment">我的判断</label>' +
+                '<textarea id="inputVideoJudgment" class="textarea-field" style="min-height:68px;">' + escapeHtml(video.judgment) + '</textarea>' +
+              '</div>' +
+            '</div>' +
+          '</details>'
+        );
+      }
+
+      /* ---------- 环节 2：怎么讲（先练这一句 + 双播放器 + 录音 + 经验） ---------- */
+      function renderPillarHowHtml(video, practice) {
+        const p = practice || createPracticeRecord(video ? video.id : null, state.activeDimension, '');
+        const dim = VOICE_DIM_MAP[p.dimension] || VOICE_DIMS[0];
+        const latestExp = getLatestExperienceForDim(dim.key);
+
+        const refUrl = resolveMediaUrl(p.refAsset);
+        const myTake = (p.myTakes && p.myTakes.length > 0) ? p.myTakes[Math.min(p.activeMyTakeIdx || 0, p.myTakes.length - 1)] : null;
+        const myUrl = resolveMediaUrl(myTake);
+
+        // 本视频或独立练习的多次练习切换条
+        const relatedPractices = state.practices.filter(function (item) {
+          return video ? (item.videoId === video.id) : (item.videoId === null);
+        });
+        const scriptLines = (video && video.script)
+          ? video.script.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean)
+          : [];
+
+        const altButtonsHtml = (p.altAssets && p.altAssets.length > 0)
+          ? '<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:12px; color:var(--text-muted);">' +
+              '<span>备选试听：</span>' +
+              p.altAssets.map(function (a, i) {
+                const isActiveAlt = p.refAsset && p.refAsset.mediaId === a.mediaId;
+                return '<button type="button" class="btn-subtle' + (isActiveAlt ? ' is-selected' : '') + '" data-swap-alt="' + i + '">' + escapeHtml(a.label) + '</button>';
+              }).join('') +
+            '</div>'
+          : '';
+
+        const takesHistoryHtml = (p.myTakes && p.myTakes.length > 1)
+          ? '<div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:12px; color:var(--text-muted);">' +
+              '<span>保留版本：</span>' +
+              p.myTakes.map(function (t, idx) {
+                return '<button type="button" class="btn-subtle' + (idx === (p.activeMyTakeIdx || 0) ? ' is-selected' : '') + '" data-select-take="' + idx + '">第 ' + (idx + 1) + ' 版</button>';
+              }).join('') +
+            '</div>'
+          : '';
+
+        return (
+          '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">' +
+            '<div style="display:flex; gap:6px; flex-wrap:wrap; min-width:0; max-width:100%;">' +
+              VOICE_DIMS.map(function (d) {
+                return '<button type="button" class="btn-subtle' + (d.key === dim.key ? ' is-selected' : '') + '" data-inline-dim="' + d.key + '">' + escapeHtml(d.num + ' ' + d.name) + '</button>';
+              }).join('') +
+            '</div>' +
+            '<div style="display:flex; gap:6px; flex-wrap:wrap; min-width:0; max-width:100%;">' +
+              (relatedPractices.length > 1
+                ? '<select id="selectPracticeEntry" class="select-field" style="width:auto; max-width:100%; padding:4px 9px; font-size:12px;">' +
+                    relatedPractices.map(function (item, idx) {
+                      const dName = VOICE_DIM_MAP[item.dimension] ? VOICE_DIM_MAP[item.dimension].name : '';
+                      const snippet = (item.excerpt || '未填句').slice(0, 14);
+                      return '<option value="' + escapeHtml(item.id) + '"' + (item.id === p.id ? ' selected' : '') + '>练习 ' + (idx + 1) + ' · ' + escapeHtml(dName) + '：' + escapeHtml(snippet) + '</option>';
+                    }).join('') +
+                  '</select>'
+                : '') +
+              '<button type="button" class="btn-subtle" id="btnNewPracticeEntry">＋ 新练一句</button>' +
+            '</div>' +
+          '</div>' +
+
+          (latestExp
+            ? '<div class="dim-exp-banner"><strong>你在「' + escapeHtml(dim.name) + '」最后留下的经验：</strong>' + escapeHtml(latestExp.text) + '</div>'
+            : '') +
+
+          '<div class="prompt-callout">' +
+            '<div class="prompt-callout-q">' + escapeHtml(p.promptQuestion || dim.tip) + '</div>' +
+            (p.comparisonNote ? '<div class="prompt-callout-sub">' + escapeHtml(p.comparisonNote) + '</div>' : '') +
+          '</div>' +
+
+          '<div class="form-group">' +
+            '<div class="form-label">' +
+              '<span>先练这一句（可编辑或从口播稿挑选）</span>' +
+              (scriptLines.length > 0
+                ? '<select id="selectLineFromScript" class="select-field" style="width:auto; max-width:260px; padding:3px 8px; font-size:12px;">' +
+                    '<option value="">从口播稿挑一句…</option>' +
+                    scriptLines.map(function (ln, idx) {
+                      return '<option value="' + idx + '">' + escapeHtml(ln.length > 24 ? ln.slice(0, 24) + '…' : ln) + '</option>';
+                    }).join('') +
+                  '</select>'
+                : '') +
+            '</div>' +
+            '<textarea id="inputPracticeExcerpt" class="textarea-field" style="min-height:64px; font-family:var(--font-serif); font-size:15.5px;">' + escapeHtml(p.excerpt) + '</textarea>' +
+          '</div>' +
+
+          '<!-- 左右对听：参考 vs 我的尝试 -->' +
+          '<div class="ab-grid">' +
+            '<div class="audio-card" id="audioCardRef" data-drop-side="ref">' +
+              '<div class="audio-card-head">' +
+                '<span class="audio-role">参考</span>' +
+                '<span class="audio-file-label">' + escapeHtml(p.refAsset ? p.refAsset.label : '尚未导入参考音频（支持拖放）') + '</span>' +
+              '</div>' +
+              (refUrl
+                ? '<audio id="audioElRef" class="audio-player-el" controls preload="metadata" src="' + escapeHtml(refUrl) + '"></audio>'
+                : '<div style="font-size:12.5px; color:var(--text-muted); padding:8px 0;">可点下方按钮或直接把本地 mp3 / wav / m4a 拖到这里</div>') +
+              '<div class="audio-controls-row">' +
+                (refUrl ? '<button type="button" class="btn-subtle" id="btnReplayRef">↺ 从头重播</button>' : '') +
+                '<label class="btn-subtle" style="cursor:pointer;">导入本地音频<input type="file" id="inputRefAudio" accept="audio/*" style="display:none;" /></label>' +
+                (video && p.refAsset ? '<button type="button" class="btn-subtle" id="btnChooseRefNarration">选作正式旁白</button>' : '') +
+              '</div>' +
+              altButtonsHtml +
+            '</div>' +
+
+            '<div class="audio-card" id="audioCardMy" data-drop-side="my">' +
+              '<div class="audio-card-head">' +
+                '<span class="audio-role">我的尝试</span>' +
+                '<span class="audio-file-label">' + escapeHtml(myTake ? myTake.label : '尚未录音或导入（支持拖放）') + '</span>' +
+              '</div>' +
+              (myUrl
+                ? '<audio id="audioElMy" class="audio-player-el" controls preload="metadata" src="' + escapeHtml(myUrl) + '"></audio>'
+                : '<div style="font-size:12.5px; color:var(--text-muted); padding:8px 0;">点「录制一小段」现场试读，或导入你的真人原声文件</div>') +
+              (pendingRecordingUrl
+                ? '<div style="padding:8px 10px; border-radius:7px; background:var(--accent-soft); border:1px solid var(--accent-border);">' +
+                    '<div style="font-size:12px; color:var(--accent); margin-bottom:6px;">刚录完的片段（先回放再决定是否保存，保留旧版）：</div>' +
+                    '<audio id="audioElPendingRec" class="audio-player-el" controls src="' + escapeHtml(pendingRecordingUrl) + '"></audio>' +
+                    '<div class="audio-controls-row" style="margin-top:6px;">' +
+                      '<button type="button" class="btn-primary" id="btnSavePendingRec" style="padding:4px 12px; font-size:12px;">保存为新版本</button>' +
+                      '<button type="button" class="btn-subtle" id="btnDiscardPendingRec">重录 / 放弃</button>' +
+                    '</div>' +
+                  '</div>'
+                : '') +
+              (micErrorMsg ? '<div style="font-size:12px; color:var(--danger);">' + escapeHtml(micErrorMsg) + '</div>' : '') +
+              '<div class="audio-controls-row">' +
+                (myUrl ? '<button type="button" class="btn-subtle" id="btnReplayMy">↺ 从头重播</button>' : '') +
+                (!isRecording
+                  ? '<button type="button" class="btn-outline-accent" id="btnStartRec" style="padding:5px 10px; font-size:12px;">● 录制一小段</button>'
+                  : '<button type="button" class="btn-primary" id="btnStopRec" style="padding:5px 11px; font-size:12px; background:var(--danger);"><span class="rec-dot"></span> 停止录音</button>') +
+                '<label class="btn-subtle" style="cursor:pointer;">导入本地音频<input type="file" id="inputMyAudio" accept="audio/*" style="display:none;" /></label>' +
+                (video && myTake ? '<button type="button" class="btn-subtle" id="btnChooseMyNarration">选作正式旁白</button>' : '') +
+              '</div>' +
+              takesHistoryHtml +
+            '</div>' +
+          '</div>' +
+
+          '<div class="form-row-2">' +
+            '<div class="form-group">' +
+              '<div class="form-label">更喜欢哪一版？<span class="opt">允许暂不选</span></div>' +
+              '<div style="display:flex; gap:6px; flex-wrap:wrap; min-width:0; max-width:100%;">' +
+                '<button type="button" class="btn-subtle' + (p.preferred === 'ref' ? ' is-selected' : '') + '" data-pref="ref">更喜欢参考</button>' +
+                '<button type="button" class="btn-subtle' + (p.preferred === 'my' ? ' is-selected' : '') + '" data-pref="my">更喜欢我的尝试</button>' +
+                '<button type="button" class="btn-subtle' + (!p.preferred || p.preferred === 'none' ? ' is-selected' : '') + '" data-pref="none">暂不选</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="form-group">' +
+              '<label class="form-label" for="inputChangedOnly">同稿同音色对照时，这次只改了什么？<span class="opt">选填</span></label>' +
+              '<input id="inputChangedOnly" type="text" class="input-field" style="padding:6px 10px; font-size:13px;" placeholder="例如：只放慢了问句后的停顿" value="' + escapeHtml(p.changedOnly) + '" />' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="form-group" style="margin-bottom:0;">' +
+            '<div class="form-label">' +
+              '<span>下次我想怎么讲？（写一句就能收工）</span>' +
+              '<button type="button" class="btn-outline-accent" id="btnSaveToExp" style="padding:4px 11px; font-size:12px;">收进「我的经验」</button>' +
+            '</div>' +
+            '<textarea id="inputNextTimeNote" class="textarea-field" style="min-height:68px;" placeholder="例如：E 在「你看」前的停顿更像把报告递过来，我自己的版本开头略快…">' + escapeHtml(p.nextTimeNote) + '</textarea>' +
+          '</div>'
+        );
+      }
+
+      /* ---------- 环节 3：看成片（多版本播放 + 时间戳笔记 + 给 Gemini 指令 + 多平台发布） ---------- */
+      function renderPillarWatchHtml(video) {
+        const curVer = video.videoVersions.find(function (v) { return v.id === video.activeVideoVersionId; }) || video.videoVersions[0] || null;
+        const vidUrl = resolveMediaUrl(curVer);
+
+        const versionsHtml = video.videoVersions.length > 0
+          ? '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">' +
+              video.videoVersions.map(function (v) {
+                return '<button type="button" class="btn-subtle' + (curVer && v.id === curVer.id ? ' is-selected' : '') + '" data-select-vver="' + escapeHtml(v.id) + '">' + escapeHtml(v.label) + '</button>';
+              }).join('') +
+            '</div>'
+          : '';
+
+        const pubRecordsHtml = (video.publishRecords && video.publishRecords.length > 0)
+          ? video.publishRecords.map(function (pr, idx) {
+              const sUrl = safeExternalUrl(pr.url);
+              return (
+                '<div class="exp-item" style="margin-top:8px;">' +
+                  '<div class="form-row-2">' +
+                    '<input type="text" class="input-field" style="padding:6px 9px; font-size:13px;" data-pr-field="platform" data-pr-idx="' + idx + '" placeholder="平台（如：抖音 / 视频号 / B站）" value="' + escapeHtml(pr.platform || '') + '" />' +
+                    '<input type="text" class="input-field" style="padding:6px 9px; font-size:13px;" data-pr-field="date" data-pr-idx="' + idx + '" placeholder="发布日期（选填）" value="' + escapeHtml(pr.date || '') + '" />' +
+                  '</div>' +
+                  '<input type="url" class="input-field" style="padding:6px 9px; font-size:13px; margin-top:8px;" data-pr-field="url" data-pr-idx="' + idx + '" placeholder="作品链接（选填）" value="' + escapeHtml(pr.url || '') + '" />' +
+                  (sUrl ? '<div style="font-size:12px; margin-top:4px;"><a class="record-link" href="' + escapeHtml(sUrl) + '" target="_blank" rel="noopener noreferrer">打开作品 ↗</a></div>' : '') +
+                  '<textarea class="textarea-field" style="min-height:56px; margin-top:8px; font-size:13px;" data-pr-field="feedback" data-pr-idx="' + idx + '" placeholder="真实观众反馈（与制作感受分开，无数据留空）…">' + escapeHtml(pr.feedback || '') + '</textarea>' +
+                  '<div style="text-align:right; margin-top:4px;"><button type="button" class="btn-danger-text" data-del-pr="' + idx + '">删除该平台记录</button></div>' +
+                '</div>'
+              );
+            }).join('')
+          : '<div style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">尚未记录发布平台（无数据留空即可，不设发布分数线）。</div>';
+
+        return (
+          '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">' +
+            '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+              '<label class="btn-outline-accent" style="cursor:pointer;">导入本地成片视频<input type="file" id="inputVideoFile" accept="video/*" style="display:none;" /></label>' +
+              '<button type="button" class="btn-ghost" id="btnAddVideoLink">＋ 附外部视频链接</button>' +
+            '</div>' +
+            '<button type="button" class="btn-primary" id="btnCopyGeminiPrompt">复制给 Gemini 的制作指令</button>' +
+          '</div>' +
+          versionsHtml +
+          (curVer && curVer.note ? '<div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">版本说明：' + escapeHtml(curVer.note) + '</div>' : '') +
+          (vidUrl
+            ? '<div class="video-stage"><video id="videoPlayerEl" controls preload="metadata" src="' + escapeHtml(vidUrl) + '"></video></div>'
+            : '<div style="padding:26px 16px; border-radius:10px; border:1px dashed var(--border-medium); text-align:center; font-size:13px; color:var(--text-muted); margin:10px 0;">尚未附上本条成片。导入本地 MP4/MOV 后会以 Blob 缓存在本机浏览器，刷新不失效。</div>') +
+          '<div class="form-group" style="margin-top:14px;">' +
+            '<div class="form-label">' +
+              '<span>制作感受：如果我是第一次刷到，哪一秒想划走？</span>' +
+              (vidUrl ? '<button type="button" class="btn-outline-accent" id="btnInsertVideoTime" style="padding:3px 10px; font-size:12px;">＋ 带入当前播放时间</button>' : '') +
+            '</div>' +
+            '<textarea id="inputReviewNote" class="textarea-field" style="min-height:84px;" placeholder="例如：[00:12] 提出小请求但一直到 01:00 才揭晓，下条把最意外的证据放前 5 秒…">' + escapeHtml(video.reviewNote) + '</textarea>' +
+          '</div>' +
+          '<div class="divider"></div>' +
+          '<div id="publishBlock">' +
+            '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">' +
+              '<div>' +
+                '<div style="font-size:14.5px; font-weight:600; color:var(--text-main);">发布确认与真实观众反馈（多平台分开记）</div>' +
+                '<div style="font-size:12px; color:var(--text-muted);">只有你主动确认才标为「已发布」；未发布不计正式编号，图文数据不代视频。</div>' +
+              '</div>' +
+              '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+                (!video.published
+                  ? '<button type="button" class="btn-outline-accent" id="btnConfirmVideoPub">确认已发布</button>'
+                  : '<span class="pill pill-sage" style="padding:4px 10px;">已确认发布</span>' +
+                    '<button type="button" class="btn-subtle" id="btnUndoVideoPub">撤销已发布</button>') +
+                '<button type="button" class="btn-subtle" id="btnAddPlatformRecord">＋ 添加平台记录</button>' +
+              '</div>' +
+            '</div>' +
+            pubRecordsHtml +
+          '</div>'
+        );
+      }
+
+      function buildGeminiProductionPrompt(video) {
+        const dim = VOICE_DIM_MAP[state.activeDimension] || VOICE_DIMS[0];
+        return [
+          '【AI不难用 · 视频制作指令】',
+          '',
+          '一、作品信息',
+          '- 题目：' + (video.title || '待补'),
+          '- 原始资料链接：' + (video.sourceUrl || '待补'),
+          '- 选定旁白文件名：' + (video.selectedNarrationName || '待补（请以我另附的音频文件为准）'),
+          '',
+          '二、声音与节奏提醒',
+          '- 说话方式重点：' + dim.num + ' ' + dim.name + '（' + dim.tip + '）',
+          '- 节奏原则：背景快，发现慢；事实快，判断慢；铺垫快，揭晓慢。',
+          '',
+          '三、画面边界（严格遵守）',
+          '1. 只用三种画面：真实画面（原始报告、产品界面、我的录屏）、动态图形（让看不见的过程动起来，需标示意）、动态文字（只留下最想让人记住的那句话）。',
+          '2. 首次露出意外细节时让观众亲眼看见证据，不要虚构作者亲历或编造未核实画面。',
+          '',
+          '四、口播稿',
+          video.script || '（口播稿待补）',
+          '',
+          '（说明：本网站仅整理文字指令，不会自动发送或渲染；粘贴给 Gemini 时，请手动另附上述旁白音频与原始素材文件。）'
+        ].join('\n');
+      }
+
+      /* ---------- 绑定当前工作区事件 ---------- */
+      function bindCurrentWorkEvents(video, practice) {
+        document.querySelectorAll('[data-switch-pillar]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const p = btn.getAttribute('data-switch-pillar');
+            if (!video && p !== 'how') return;
+            pauseAllOtherMedia(null);
+            state.activePillar = p;
+            saveState();
+            renderCreedAndContinue();
+            renderDiagrams();
+            renderCurrentWork();
+          });
+        });
+
+        const statusSel = document.getElementById('selectVideoStatus');
+        if (statusSel && video) {
+          statusSel.addEventListener('change', function () {
+            video.status = statusSel.value;
+            if (statusSel.value !== 'published') video.published = false;
+            video.updatedAt = Date.now();
+            saveState();
+            renderDiagrams();
+            renderVideoWall();
+          });
+        }
+
+        // 「讲什么」事件
+        if (video && state.activePillar === 'what') {
+          const bindV = function (id, fn, refreshWall) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', function () {
+              fn(el.value);
+              video.updatedAt = Date.now();
+              saveState();
+              if (refreshWall) { renderCreedAndContinue(); renderVideoWall(); }
+            });
+          };
+          bindV('inputVideoTitle', function (val) { video.title = val; }, true);
+          bindV('inputVideoNextStep', function (val) { video.nextStep = val; }, true);
+          bindV('inputVideoHook', function (val) { video.hook = val; }, false);
+          bindV('inputVideoScript', function (val) { video.script = val; }, false);
+          bindV('inputVideoSourceUrl', function (val) { video.sourceUrl = val; }, false);
+          bindV('inputVideoEvidence', function (val) { video.evidence = val; }, false);
+          bindV('inputVideoJudgment', function (val) { video.judgment = val; }, false);
+
+          const btnCopyScript = document.getElementById('btnCopyScript');
+          if (btnCopyScript) {
+            btnCopyScript.addEventListener('click', function () {
+              copyText(video.script, '已复制纯口播稿');
+            });
+          }
+          const btnPrompter = document.getElementById('btnOpenPrompter');
+          if (btnPrompter) {
+            btnPrompter.addEventListener('click', function () { openPrompter(video); });
+          }
+        }
+
+        // 「怎么讲」事件
+        if (state.activePillar === 'how' && practice) {
+          document.querySelectorAll('[data-inline-dim]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              selectVoiceDimension(btn.getAttribute('data-inline-dim'), false);
+            });
+          });
+
+          const selPrac = document.getElementById('selectPracticeEntry');
+          if (selPrac) {
+            selPrac.addEventListener('change', function () {
+              const target = state.practices.find(function (item) { return item.id === selPrac.value; });
+              if (!target) return;
+              pauseAllOtherMedia(null);
+              state.activePracticeId = target.id;
+              state.activeDimension = target.dimension;
+              saveState();
+              renderCreedAndContinue();
+              renderDiagrams();
+              renderCurrentWork();
+            });
+          }
+
+          const btnNewPrac = document.getElementById('btnNewPracticeEntry');
+          if (btnNewPrac) {
+            btnNewPrac.addEventListener('click', function () {
+              pauseAllOtherMedia(null);
+              const fresh = createPracticeRecord(video ? video.id : null, state.activeDimension, '');
+              state.practices.unshift(fresh);
+              state.activePracticeId = fresh.id;
+              saveState();
+              renderCreedAndContinue();
+              renderCurrentWork();
+              showToast('已新建一条练习句');
+            });
+          }
+
+          const selLine = document.getElementById('selectLineFromScript');
+          if (selLine && video) {
+            selLine.addEventListener('change', function () {
+              const lines = video.script.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+              const picked = lines[Number(selLine.value)];
+              if (!picked) return;
+              practice.excerpt = picked;
+              practice.updatedAt = Date.now();
+              saveState();
+              renderCurrentWork();
+            });
+          }
+
+          const inpExcerpt = document.getElementById('inputPracticeExcerpt');
+          if (inpExcerpt) {
+            inpExcerpt.addEventListener('input', function () {
+              practice.excerpt = inpExcerpt.value;
+              practice.updatedAt = Date.now();
+              saveState();
+            });
+          }
+
+          const inpChanged = document.getElementById('inputChangedOnly');
+          if (inpChanged) {
+            inpChanged.addEventListener('input', function () {
+              practice.changedOnly = inpChanged.value;
+              practice.updatedAt = Date.now();
+              saveState();
+            });
+          }
+
+          const inpNote = document.getElementById('inputNextTimeNote');
+          if (inpNote) {
+            inpNote.addEventListener('input', function () {
+              practice.nextTimeNote = inpNote.value;
+              practice.updatedAt = Date.now();
+              if (video && inpNote.value.trim()) {
+                video.lastTakeaway = inpNote.value.trim();
+                video.updatedAt = Date.now();
+              }
+              saveState();
+              renderCreedAndContinue();
+              renderVideoWall();
+            });
+          }
+
+          document.querySelectorAll('[data-pref]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              practice.preferred = btn.getAttribute('data-pref');
+              practice.updatedAt = Date.now();
+              saveState();
+              renderCurrentWork();
+            });
+          });
+
+          const btnSaveExp = document.getElementById('btnSaveToExp');
+          if (btnSaveExp) {
+            btnSaveExp.addEventListener('click', function () {
+              const txt = practice.nextTimeNote.trim();
+              if (!txt) { showToast('先在下方写一句感受再收入经验'); return; }
+              const prefLabel = practice.preferred === 'ref' ? '偏好参考版' : (practice.preferred === 'my' ? '偏好我的尝试' : '未选版本');
+              state.experiences.unshift({
+                id: uid('exp'),
+                dimension: practice.dimension,
+                videoId: video ? video.id : null,
+                videoTitle: video ? video.title : '独立练声',
+                excerpt: practice.excerpt,
+                preferred: prefLabel,
+                text: txt,
+                createdAt: Date.now()
+              });
+              if (video) {
+                video.lastTakeaway = txt;
+                video.updatedAt = Date.now();
+              }
+              saveState();
+              renderCreedAndContinue();
+              renderCurrentWork();
+              renderVideoWall();
+              showToast('已收进「我的经验」');
+            });
+          }
+
+          // 音频互斥播放 + 从头重播
+          const elRef = document.getElementById('audioElRef');
+          const elMy = document.getElementById('audioElMy');
+          if (elRef) {
+            elRef.addEventListener('play', function () {
+              pauseAllOtherMedia(elRef);
+              document.getElementById('audioCardRef').classList.add('is-playing');
+            });
+            elRef.addEventListener('pause', function () { document.getElementById('audioCardRef').classList.remove('is-playing'); });
+            elRef.addEventListener('ended', function () { document.getElementById('audioCardRef').classList.remove('is-playing'); });
+          }
+          if (elMy) {
+            elMy.addEventListener('play', function () {
+              pauseAllOtherMedia(elMy);
+              document.getElementById('audioCardMy').classList.add('is-playing');
+            });
+            elMy.addEventListener('pause', function () { document.getElementById('audioCardMy').classList.remove('is-playing'); });
+            elMy.addEventListener('ended', function () { document.getElementById('audioCardMy').classList.remove('is-playing'); });
+          }
+
+          const btnRepRef = document.getElementById('btnReplayRef');
+          if (btnRepRef && elRef) {
+            btnRepRef.addEventListener('click', function () {
+              pauseAllOtherMedia(elRef);
+              elRef.currentTime = 0;
+              elRef.play().catch(function () {});
+            });
+          }
+          const btnRepMy = document.getElementById('btnReplayMy');
+          if (btnRepMy && elMy) {
+            btnRepMy.addEventListener('click', function () {
+              pauseAllOtherMedia(elMy);
+              elMy.currentTime = 0;
+              elMy.play().catch(function () {});
+            });
+          }
+
+          // 备选试听切换（C / D）
+          document.querySelectorAll('[data-swap-alt]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const idx = Number(btn.getAttribute('data-swap-alt'));
+              const alt = practice.altAssets[idx];
+              if (!alt) return;
+              pauseAllOtherMedia(null);
+              const prevRef = practice.refAsset;
+              practice.refAsset = alt;
+              if (prevRef) practice.altAssets[idx] = prevRef;
+              practice.updatedAt = Date.now();
+              saveState();
+              renderCreedAndContinue();
+              renderCurrentWork();
+            });
+          });
+
+          // 切换保留的旧版录音
+          document.querySelectorAll('[data-select-take]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              pauseAllOtherMedia(null);
+              practice.activeMyTakeIdx = Number(btn.getAttribute('data-select-take'));
+              saveState();
+              renderCurrentWork();
+            });
+          });
+
+          // 导入本地音频（按钮 + 拖放）
+          function handleImportAudioFile(file, side) {
+            if (!file) return;
+            const mid = uid('aud');
+            idbPutBlob(mid, file, { name: file.name, mime: file.type || 'audio/mpeg', kind: 'audio' }).then(function () {
+              if (side === 'ref') {
+                practice.refAsset = { mediaId: mid, label: file.name, mime: file.type || 'audio/mpeg' };
+              } else {
+                practice.myTakes.push({ id: uid('take'), mediaId: mid, label: file.name, mime: file.type || 'audio/mpeg', createdAt: Date.now() });
+                practice.activeMyTakeIdx = practice.myTakes.length - 1;
+              }
+              practice.updatedAt = Date.now();
+              saveState();
+              renderCreedAndContinue();
+              renderCurrentWork();
+              showToast('已导入音频：' + file.name);
+            });
+          }
+
+          const inpRef = document.getElementById('inputRefAudio');
+          if (inpRef) inpRef.addEventListener('change', function (e) { handleImportAudioFile(e.target.files[0], 'ref'); e.target.value = ''; });
+          const inpMy = document.getElementById('inputMyAudio');
+          if (inpMy) inpMy.addEventListener('change', function (e) { handleImportAudioFile(e.target.files[0], 'my'); e.target.value = ''; });
+
+          document.querySelectorAll('[data-drop-side]').forEach(function (cardEl) {
+            const side = cardEl.getAttribute('data-drop-side');
+            cardEl.addEventListener('dragover', function (e) { e.preventDefault(); cardEl.classList.add('is-dragover'); });
+            cardEl.addEventListener('dragleave', function () { cardEl.classList.remove('is-dragover'); });
+            cardEl.addEventListener('drop', function (e) {
+              e.preventDefault();
+              cardEl.classList.remove('is-dragover');
+              const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+              if (f) handleImportAudioFile(f, side);
+            });
+          });
+
+          // 选作本条正式旁白
+          const btnChRef = document.getElementById('btnChooseRefNarration');
+          if (btnChRef && video && practice.refAsset) {
+            btnChRef.addEventListener('click', function () {
+              video.selectedNarrationName = practice.refAsset.label;
+              video.selectedNarrationType = 'ref';
+              video.updatedAt = Date.now();
+              saveState();
+              renderCurrentWork();
+              showToast('已选作本条正式旁白：' + practice.refAsset.label);
+            });
+          }
+          const btnChMy = document.getElementById('btnChooseMyNarration');
+          if (btnChMy && video && practice.myTakes[practice.activeMyTakeIdx || 0]) {
+            btnChMy.addEventListener('click', function () {
+              const t = practice.myTakes[practice.activeMyTakeIdx || 0];
+              video.selectedNarrationName = t.label;
+              video.selectedNarrationType = 'my';
+              video.updatedAt = Date.now();
+              saveState();
+              renderCurrentWork();
+              showToast('已选作本条正式旁白：' + t.label);
+            });
+          }
+
+          // 主动点击后才申请麦克风录音
+          const btnStartRec = document.getElementById('btnStartRec');
+          if (btnStartRec) {
+            btnStartRec.addEventListener('click', function () {
+              micErrorMsg = '';
+              pauseAllOtherMedia(null);
+              if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+                micErrorMsg = '当前浏览器不支持直接录音，仍可点右侧「导入本地音频」使用。';
+                renderCurrentWork();
+                return;
+              }
+              navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+                recChunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+                mediaRecorder.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
+                mediaRecorder.onstop = function () {
+                  stream.getTracks().forEach(function (tr) { tr.stop(); });
+                  const blob = new Blob(recChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                  pendingRecordingBlob = blob;
+                  if (pendingRecordingUrl) try { URL.revokeObjectURL(pendingRecordingUrl); } catch (e) {}
+                  pendingRecordingUrl = URL.createObjectURL(blob);
+                  isRecording = false;
+                  renderCurrentWork();
+                };
+                mediaRecorder.start();
+                isRecording = true;
+                renderCurrentWork();
+              }).catch(function () {
+                micErrorMsg = '麦克风权限被拒绝或未检测到麦克风，仍可导入本地录音文件继续练习。';
+                isRecording = false;
+                renderCurrentWork();
+              });
+            });
+          }
+
+          const btnStopRec = document.getElementById('btnStopRec');
+          if (btnStopRec) {
+            btnStopRec.addEventListener('click', function () {
+              if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+            });
+          }
+
+          const btnSaveRec = document.getElementById('btnSavePendingRec');
+          if (btnSaveRec && pendingRecordingBlob) {
+            btnSaveRec.addEventListener('click', function () {
+              const blob = pendingRecordingBlob;
+              const mid = uid('rec');
+              const label = '我的录音 ' + formatTime(Date.now());
+              idbPutBlob(mid, blob, { name: label, mime: blob.type || 'audio/webm', kind: 'audio' }).then(function () {
+                practice.myTakes.push({ id: uid('take'), mediaId: mid, label: label, mime: blob.type || 'audio/webm', createdAt: Date.now() });
+                practice.activeMyTakeIdx = practice.myTakes.length - 1;
+                practice.updatedAt = Date.now();
+                pendingRecordingBlob = null;
+                if (pendingRecordingUrl) try { URL.revokeObjectURL(pendingRecordingUrl); } catch (e) {}
+                pendingRecordingUrl = null;
+                saveState();
+                renderCurrentWork();
+                showToast('已保存新录音版本（旧版已保留）');
+              });
+            });
+          }
+
+          const btnDiscardRec = document.getElementById('btnDiscardPendingRec');
+          if (btnDiscardRec) {
+            btnDiscardRec.addEventListener('click', function () {
+              pendingRecordingBlob = null;
+              if (pendingRecordingUrl) try { URL.revokeObjectURL(pendingRecordingUrl); } catch (e) {}
+              pendingRecordingUrl = null;
+              renderCurrentWork();
+            });
+          }
+        }
+
+        // 「看成片」事件
+        if (video && state.activePillar === 'watch') {
+          document.querySelectorAll('[data-select-vver]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              pauseAllOtherMedia(null);
+              video.activeVideoVersionId = btn.getAttribute('data-select-vver');
+              saveState();
+              renderCurrentWork();
+            });
+          });
+
+          const inpVid = document.getElementById('inputVideoFile');
+          if (inpVid) {
+            inpVid.addEventListener('change', function (e) {
+              const f = e.target.files && e.target.files[0];
+              if (!f) return;
+              const mid = uid('vidblob');
+              idbPutBlob(mid, f, { name: f.name, mime: f.type || 'video/mp4', kind: 'video' }).then(function () {
+                const verId = uid('vver');
+                video.videoVersions.push({ id: verId, label: f.name, mediaId: mid, mime: f.type || 'video/mp4', note: '本地导入' });
+                video.activeVideoVersionId = verId;
+                video.updatedAt = Date.now();
+                saveState();
+                renderCurrentWork();
+                showToast('已附上成片：' + f.name);
+              });
+              e.target.value = '';
+            });
+          }
+
+          const btnAddLink = document.getElementById('btnAddVideoLink');
+          if (btnAddLink) {
+            btnAddLink.addEventListener('click', function () {
+              const url = window.prompt('输入视频链接（https://...）：');
+              if (!url) return;
+              const valid = safeExternalUrl(url);
+              if (!valid) { showToast('请输入有效的 http/https 链接'); return; }
+              const verId = uid('vver');
+              video.videoVersions.push({ id: verId, label: '外部链接版 ' + (video.videoVersions.length + 1), externalUrl: valid, note: valid });
+              video.activeVideoVersionId = verId;
+              video.updatedAt = Date.now();
+              saveState();
+              renderCurrentWork();
+            });
+          }
+
+          const btnInsTime = document.getElementById('btnInsertVideoTime');
+          const vidEl = document.getElementById('videoPlayerEl');
+          const revEl = document.getElementById('inputReviewNote');
+          if (btnInsTime && vidEl && revEl) {
+            btnInsTime.addEventListener('click', function () {
+              const stamp = '[' + formatSeconds(vidEl.currentTime) + '] ';
+              revEl.value = (revEl.value ? (revEl.value + '\n') : '') + stamp;
+              video.reviewNote = revEl.value;
+              video.updatedAt = Date.now();
+              saveState();
+              revEl.focus();
+            });
+          }
+          if (revEl) {
+            revEl.addEventListener('input', function () {
+              video.reviewNote = revEl.value;
+              video.updatedAt = Date.now();
+              saveState();
+            });
+          }
+
+          const btnGemini = document.getElementById('btnCopyGeminiPrompt');
+          if (btnGemini) {
+            btnGemini.addEventListener('click', function () {
+              copyText(buildGeminiProductionPrompt(video), '已复制给 Gemini 的制作指令（记得另附音频/素材文件）');
+            });
+          }
+
+          const btnConfPub = document.getElementById('btnConfirmVideoPub');
+          if (btnConfPub) {
+            btnConfPub.addEventListener('click', function () {
+              video.published = true;
+              video.status = 'published';
+              video.updatedAt = Date.now();
+              saveState();
+              renderDiagrams();
+              renderCurrentWork();
+              renderVideoWall();
+              showToast('已确认发布');
+            });
+          }
+          const btnUndoPub = document.getElementById('btnUndoVideoPub');
+          if (btnUndoPub) {
+            btnUndoPub.addEventListener('click', function () {
+              video.published = false;
+              video.status = 'done';
+              video.updatedAt = Date.now();
+              saveState();
+              renderDiagrams();
+              renderCurrentWork();
+              renderVideoWall();
+              showToast('已撤销发布标记');
+            });
+          }
+
+          const btnAddPr = document.getElementById('btnAddPlatformRecord');
+          if (btnAddPr) {
+            btnAddPr.addEventListener('click', function () {
+              video.publishRecords.push({ platform: '', date: '', url: '', feedback: '' });
+              video.updatedAt = Date.now();
+              saveState();
+              renderCurrentWork();
+            });
+          }
+          document.querySelectorAll('[data-pr-field]').forEach(function (el) {
+            el.addEventListener('input', function () {
+              const idx = Number(el.getAttribute('data-pr-idx'));
+              const field = el.getAttribute('data-pr-field');
+              if (video.publishRecords[idx]) {
+                video.publishRecords[idx][field] = el.value;
+                video.updatedAt = Date.now();
+                saveState();
+              }
+            });
+          });
+          document.querySelectorAll('[data-del-pr]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              video.publishRecords.splice(Number(btn.getAttribute('data-del-pr')), 1);
+              video.updatedAt = Date.now();
+              saveState();
+              renderCurrentWork();
+            });
+          });
+        }
+      }
+
+      /* =========================================================
+         9. 大字提词模式
+         ========================================================= */
+      function openPrompter(video) {
+        const overlay = document.getElementById('prompterOverlay');
+        const stage = document.getElementById('prompterStage');
+        document.getElementById('prompterTitle').textContent = (video.title || '口播提词') + ' · 大字提词';
+        stage.textContent = video.script || '（口播稿还是空的）';
+        stage.style.fontSize = document.getElementById('prompterFontSize').value + 'px';
+        stage.scrollTop = 0;
+        prompterRunning = false;
+        document.getElementById('btnPrompterPlay').textContent = '开始滚动（空格）';
+        overlay.classList.add('open');
+      }
+
+      function togglePrompterScroll() {
+        prompterRunning = !prompterRunning;
+        document.getElementById('btnPrompterPlay').textContent = prompterRunning ? '暂停滚动（空格）' : '开始滚动（空格）';
+        if (prompterRunning) {
+          const step = function () {
+            if (!prompterRunning) return;
+            const spd = Number(document.getElementById('prompterSpeed').value) || 0;
+            const stage = document.getElementById('prompterStage');
+            if (spd > 0) stage.scrollTop += spd * 0.45;
+            prompterRaf = requestAnimationFrame(step);
+          };
+          prompterRaf = requestAnimationFrame(step);
+        } else if (prompterRaf) {
+          cancelAnimationFrame(prompterRaf);
+        }
+      }
+
+      /* =========================================================
+         10. 渲染模块 4：视频墙
+         ========================================================= */
+      function renderVideoWall() {
+        const countEl = document.getElementById('wallCountLabel');
+        const navBtn = document.getElementById('btnJumpWall');
+        if (countEl) countEl.textContent = state.videos.length > 0 ? ('共 ' + state.videos.length + ' 条') : '';
+        if (navBtn) navBtn.textContent = state.videos.length > 0 ? ('视频墙 · ' + state.videos.length) : '视频墙';
+
+        const board = document.getElementById('videoWallBoard');
+        if (!board) return;
+
+        const q = wallSearchQuery.trim().toLowerCase();
+        const list = state.videos.filter(function (v) {
+          if (!q) return true;
+          return (v.title + ' ' + v.script + ' ' + v.lastTakeaway + ' ' + v.nextStep).toLowerCase().indexOf(q) !== -1;
+        }).slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+
+        if (list.length === 0) {
+          board.innerHTML = '<div style="padding:36px 20px; border:1px dashed var(--border-medium); border-radius:14px; text-align:center; color:var(--text-sub); font-size:13.5px;">' +
+            (q ? '没有匹配这条搜索的视频。' : '视频墙还是空的，在上面填一句话就能开始第一条。') +
+          '</div>';
+          return;
+        }
+
+        board.innerHTML =
+          '<div class="wall-grid">' +
+            list.map(function (v) {
+              const isCur = v.id === state.activeVideoId;
+              const stLabel = v.published ? '已发布' : (STATUS_MAP[v.status] || '想法');
+              const isReplying = wallReplyVideoId === v.id;
+              const respHtml = (v.responses || []).map(function (r) {
+                return '<div class="response-mini">' + escapeHtml(r.text) + ' <span style="opacity:0.6;">(' + escapeHtml(formatTime(r.createdAt)) + ')</span></div>';
+              }).join('');
+
+              return (
+                '<article class="wall-card' + (isCur ? ' is-current' : '') + '">' +
+                  '<div class="wall-card-top">' +
+                    '<span class="pill ' + (v.published ? 'pill-sage' : 'pill-accent') + '">' + escapeHtml(stLabel) + '</span>' +
+                    '<span style="font-size:11.5px; color:var(--text-muted);">' + escapeHtml(formatTime(v.createdAt)) + '</span>' +
+                  '</div>' +
+                  '<div class="wall-card-title">' + escapeHtml(v.title) + '</div>' +
+                  (v.lastTakeaway ? '<div class="wall-card-note">上次记下：' + escapeHtml(v.lastTakeaway) + '</div>' : '') +
+                  (v.nextStep ? '<div class="wall-card-next">下一步：' + escapeHtml(v.nextStep) + '</div>' : '') +
+                  respHtml +
+                  (isReplying
+                    ? '<div style="margin-top:8px;">' +
+                        '<textarea id="wallReplyTa_' + escapeHtml(v.id) + '" class="textarea-field" style="min-height:54px; font-size:13px;" placeholder="追加一条想法或进展…"></textarea>' +
+                        '<div class="action-row" style="justify-content:flex-end; margin-top:6px;">' +
+                          '<button type="button" class="btn-subtle" data-wall-reply-cancel="1">取消</button>' +
+                          '<button type="button" class="btn-primary" style="padding:4px 11px; font-size:12px;" data-wall-reply-save="' + escapeHtml(v.id) + '">保存</button>' +
+                        '</div>' +
+                      '</div>'
+                    : '') +
+                  '<div class="wall-card-foot">' +
+                    '<button type="button" class="btn-outline-accent" style="padding:4px 11px; font-size:12px;" data-continue-video="' + escapeHtml(v.id) + '">' + (isCur ? '当前正在做' : '继续这条') + '</button>' +
+                    '<div style="display:flex; gap:6px;">' +
+                      '<button type="button" class="btn-subtle" data-wall-reply-open="' + escapeHtml(v.id) + '">回应</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</article>'
+              );
+            }).join('') +
+          '</div>';
+
+        board.querySelectorAll('[data-continue-video]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const vid = btn.getAttribute('data-continue-video');
+            pauseAllOtherMedia(null);
+            state.activeVideoId = vid;
+            const matchPrac = state.practices.find(function (p) { return p.videoId === vid && p.dimension === state.activeDimension; }) ||
+              state.practices.find(function (p) { return p.videoId === vid; });
+            state.activePracticeId = matchPrac ? matchPrac.id : null;
+            if (matchPrac) state.activeDimension = matchPrac.dimension;
+            saveState();
+            renderCreedAndContinue();
+            renderDiagrams();
+            renderCurrentWork();
+            renderVideoWall();
+            document.getElementById('currentWorkSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+
+        board.querySelectorAll('[data-wall-reply-open]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const vid = btn.getAttribute('data-wall-reply-open');
+            wallReplyVideoId = (wallReplyVideoId === vid) ? null : vid;
+            renderVideoWall();
+          });
+        });
+        board.querySelectorAll('[data-wall-reply-cancel]').forEach(function (btn) {
+          btn.addEventListener('click', function () { wallReplyVideoId = null; renderVideoWall(); });
+        });
+        board.querySelectorAll('[data-wall-reply-save]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const vid = btn.getAttribute('data-wall-reply-save');
+            const v = getVideoById(vid);
+            const ta = document.getElementById('wallReplyTa_' + vid);
+            if (!v || !ta || !ta.value.trim()) return;
+            v.responses.push({ id: uid('vr'), text: ta.value.trim(), createdAt: Date.now() });
+            v.updatedAt = Date.now();
+            wallReplyVideoId = null;
+            saveState();
+            renderVideoWall();
+          });
+        });
+      }
+
+      /* =========================================================
+         11. 「我的经验」弹窗
+         ========================================================= */
+      function renderExperienceModal() {
+        const body = document.getElementById('experienceModalBody');
+        const filtered = state.experiences.filter(function (e) {
+          return expFilterDim === 'all' || e.dimension === expFilterDim;
+        }).slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+
+        body.innerHTML =
+          '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">' +
+            '<button type="button" class="btn-subtle' + (expFilterDim === 'all' ? ' is-selected' : '') + '" data-exp-filter="all">全部（' + state.experiences.length + '）</button>' +
+            VOICE_DIMS.map(function (d) {
+              const cnt = state.experiences.filter(function (e) { return e.dimension === d.key; }).length;
+              return '<button type="button" class="btn-subtle' + (expFilterDim === d.key ? ' is-selected' : '') + '" data-exp-filter="' + d.key + '">' + escapeHtml(d.num + ' ' + d.name) + '（' + cnt + '）</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="form-group" style="display:flex; gap:8px;">' +
+            '<input id="inputManualExp" type="text" class="input-field" style="font-size:13.5px;" placeholder="直接记一条视频或声音经验…" />' +
+            '<button type="button" class="btn-primary" id="btnAddManualExp" style="flex-shrink:0;">记下</button>' +
+          '</div>' +
+          (filtered.length === 0
+            ? '<div style="text-align:center; padding:26px 0; font-size:13px; color:var(--text-muted);">这个分类下还没有经验，在「怎么讲」练完一句点「收进我的经验」就会带原作品和原句出现在这里。</div>'
+            : filtered.map(function (e) {
+                const dName = VOICE_DIM_MAP[e.dimension] ? VOICE_DIM_MAP[e.dimension].name : '通用';
+                return (
+                  '<div class="exp-item">' +
+                    '<div class="exp-item-text">' + escapeHtml(e.text) + '</div>' +
+                    (e.excerpt ? '<div style="margin-top:5px; font-size:12.5px; color:var(--text-sub); font-family:var(--font-serif);">原句：' + escapeHtml(e.excerpt) + '</div>' : '') +
+                    '<div class="exp-item-meta">' +
+                      '<span>' + escapeHtml(dName + ' · ' + (e.videoTitle || '独立练声') + (e.preferred ? (' · ' + e.preferred) : '')) + '</span>' +
+                      '<span>' + escapeHtml(formatTime(e.createdAt)) + '</span>' +
+                    '</div>' +
+                  '</div>'
+                );
+              }).join(''));
+
+        body.querySelectorAll('[data-exp-filter]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            expFilterDim = btn.getAttribute('data-exp-filter');
+            renderExperienceModal();
+          });
+        });
+
+        document.getElementById('btnAddManualExp').addEventListener('click', function () {
+          const inp = document.getElementById('inputManualExp');
+          if (!inp.value.trim()) return;
+          state.experiences.unshift({
+            id: uid('exp'),
+            dimension: expFilterDim === 'all' ? state.activeDimension : expFilterDim,
+            videoId: state.activeVideoId,
+            videoTitle: getActiveVideo() ? getActiveVideo().title : '通用经验',
+            excerpt: '',
+            preferred: '',
+            text: inp.value.trim(),
+            createdAt: Date.now()
+          });
+          saveState();
+          renderExperienceModal();
+          renderCurrentWork();
+          showToast('已记入我的经验');
+        });
+      }
+
+      /* =========================================================
+         12. 完整备份与严格校验恢复（含 Blob 录音媒体）
+         ========================================================= */
+      function blobToDataUrl(blob) {
+        return new Promise(function (resolve, reject) {
+          const r = new FileReader();
+          r.onload = function () { resolve(r.result); };
+          r.onerror = reject;
+          r.readAsDataURL(blob);
+        });
+      }
+
+      function dataUrlToBlob(dataUrl) {
+        const parts = dataUrl.split(',');
+        const mimeMatch = parts[0].match(/data:([^;]+);base64/i);
+        const mime = mimeMatch ? mimeMatch[1] : 'application/octet-stream';
+        const bin = atob(parts[1]);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return new Blob([arr], { type: mime });
+      }
+
+      function updateBackupMediaSummary() {
+        const el = document.getElementById('backupMediaSummary');
+        if (!el) return;
+        idbGetAllRecords().then(function (items) {
+          let audCnt = 0, audBytes = 0, vidCnt = 0, vidBytes = 0;
+          items.forEach(function (it) {
+            if (it.kind === 'video') { vidCnt++; vidBytes += (it.size || 0); }
+            else { audCnt++; audBytes += (it.size || 0); }
+          });
+          el.textContent = '当前本机媒体库：录音与音频 ' + audCnt + ' 份（' + formatBytes(audBytes) + '），视频 ' + vidCnt + ' 份（' + formatBytes(vidBytes) + '）。';
+        });
+      }
+
+      function exportBackup(includeMedia) {
+        const msgEl = document.getElementById('backupMsg');
+        document.getElementById('backupConfirmContainer').innerHTML = '';
+        const includeVideos = Boolean(document.getElementById('chkIncludeVideos').checked);
+
+        const job = includeMedia
+          ? idbGetAllRecords().then(function (items) {
+              const filtered = items.filter(function (it) {
+                if (!(it.blob instanceof Blob)) return false;
+                if (it.kind === 'video' && !includeVideos) return false;
+                return true;
+              });
+              return Promise.all(filtered.map(function (it) {
+                return blobToDataUrl(it.blob).then(function (dataUrl) {
+                  return { id: it.id, name: it.name, mime: it.mime, kind: it.kind, size: it.size, dataUrl: dataUrl };
+                });
+              }));
+            })
+          : Promise.resolve([]);
+
+        job.then(function (mediaList) {
+          const backupObj = {
+            appId: APP_ID,
+            appName: APP_NAME,
+            schemaVersion: SCHEMA_VERSION,
+            exportedAt: new Date().toISOString(),
+            includesAudio: includeMedia,
+            includesVideo: includeMedia && includeVideos,
+            state: state,
+            media: mediaList
+          };
+          const blob = new Blob([JSON.stringify(backupObj)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'gpt-video-studio-' + (includeMedia ? 'full' : 'text') + '-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          msgEl.style.color = 'var(--sage)';
+          msgEl.textContent = '已导出备份（' + state.videos.length + ' 条作品、' + state.experiences.length + ' 条经验、' + mediaList.length + ' 份媒体）。';
+        }).catch(function () {
+          msgEl.style.color = 'var(--danger)';
+          msgEl.textContent = '导出失败，请重试。';
+        });
+      }
+
+      function validateImportBackup(text) {
+        let parsed;
+        try { parsed = JSON.parse(text); } catch (e) {
+          return { ok: false, reason: '文件不是有效的 JSON（可能已损坏），已保留现有数据。' };
+        }
+        if (!parsed || typeof parsed !== 'object') return { ok: false, reason: '备份格式无效，已保留现有数据。' };
+        if (parsed.appId !== APP_ID) {
+          return { ok: false, reason: '检测到这是其他网站（非「视频创作台」）的备份文件，已拒绝导入，现有数据未受影响。' };
+        }
+        if (parsed.schemaVersion !== SCHEMA_VERSION) {
+          return { ok: false, reason: '备份版本号不兼容，已保留现有数据。' };
+        }
+        if (!parsed.state || !Array.isArray(parsed.state.videos)) {
+          return { ok: false, reason: '备份缺少有效作品数据，已保留现有数据。' };
+        }
+        const safeMedia = Array.isArray(parsed.media)
+          ? parsed.media.filter(function (m) {
+              return m && typeof m.id === 'string' && typeof m.dataUrl === 'string' && /^data:(audio|video)\/[a-z0-9.+-]+;base64,/i.test(m.dataUrl);
+            })
+          : [];
+        return { ok: true, state: parsed.state, media: safeMedia, exportedAt: parsed.exportedAt || '' };
+      }
+
+      function showImportPreview(validated) {
+        pendingImportPayload = validated;
+        const box = document.getElementById('backupConfirmContainer');
+        document.getElementById('backupMsg').textContent = '';
+        box.innerHTML =
+          '<div class="confirm-box">' +
+            '<div style="font-weight:600; color:var(--accent); margin-bottom:4px;">校验通过 · 请预览后确认恢复</div>' +
+            '<div>将恢复：' + validated.state.videos.length + ' 条视频、' + (validated.state.practices || []).length + ' 条练习、' + (validated.state.experiences || []).length + ' 条经验、' + validated.media.length + ' 份音视频媒体。<br />' +
+            '<span style="color:var(--text-alert);">注意：确认后会覆盖当前本机浏览器中的现有记录。</span></div>' +
+            '<div class="action-row">' +
+              '<button type="button" class="btn-primary" id="btnConfirmImport">确认恢复并覆盖</button>' +
+              '<button type="button" class="btn-ghost" id="btnCancelImport">取消</button>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById('btnConfirmImport').addEventListener('click', function () {
+          const payload = pendingImportPayload;
+          pendingImportPayload = null;
+          const records = payload.media.map(function (m) {
+            const blob = dataUrlToBlob(m.dataUrl);
+            return { id: m.id, blob: blob, name: m.name || '媒体', mime: m.mime || blob.type, kind: m.kind || 'audio', size: blob.size, createdAt: Date.now() };
+          });
+          idbReplaceAllBlobs(records).then(function () {
+            loadFailedDoNotOverwrite = false;
+            state = Object.assign(createEmptyState(), payload.state);
+            saveState();
+            renderCreedAndContinue();
+            renderDiagrams();
+            renderCurrentWork();
+            renderVideoWall();
+            updateBackupMediaSummary();
+            box.innerHTML = '';
+            const msgEl = document.getElementById('backupMsg');
+            msgEl.style.color = 'var(--sage)';
+            msgEl.textContent = '已完整恢复 ' + state.videos.length + ' 条视频与 ' + records.length + ' 份媒体（录音可直接播放）。';
+            showToast('备份已恢复');
+          });
+        });
+
+        document.getElementById('btnCancelImport').addEventListener('click', function () {
+          pendingImportPayload = null;
+          box.innerHTML = '';
+          const msgEl = document.getElementById('backupMsg');
+          msgEl.style.color = 'var(--text-sub)';
+          msgEl.textContent = '已取消恢复，现有数据保持不变。';
+        });
+      }
+
+      /* =========================================================
+         13. 主题切换 & 全局初始化
+         ========================================================= */
+      function applyTheme(mode) {
+        const m = mode === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', m);
+        const btn = document.getElementById('btnToggleTheme');
+        if (btn) btn.textContent = m === 'dark' ? '☀ 白天版' : '☾ 夜间版';
+        try { localStorage.setItem(THEME_KEY, m); } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = 'light';
+        try {
+          const v = localStorage.getItem(THEME_KEY);
+          if (v === 'dark' || v === 'light') saved = v;
+        } catch (e) {}
+        applyTheme(saved);
+        document.getElementById('btnToggleTheme').addEventListener('click', function () {
+          applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+      }
+
+      function init() {
+        initTheme();
+        const hadExisting = loadStateFromStorage();
+
+        // 绑定左图点击跳转
+        document.querySelectorAll('#leftDiagram [data-flow-stage]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const st = btn.getAttribute('data-flow-stage');
+            const video = getActiveVideo();
+            if (!video) return;
+            pauseAllOtherMedia(null);
+            state.activePillar = (st === 'publish') ? 'watch' : st;
+            saveState();
+            renderCreedAndContinue();
+            renderDiagrams();
+            renderCurrentWork();
+            const targetEl = (st === 'publish') ? document.getElementById('publishBlock') : document.getElementById('currentWorkSection');
+            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+
+        // 顶部导航
+        document.getElementById('btnJumpWall').addEventListener('click', function () {
+          document.getElementById('videoWallSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        document.getElementById('btnOpenExperience').addEventListener('click', function () {
+          renderExperienceModal();
+          document.getElementById('modalExperience').classList.add('open');
+        });
+        document.getElementById('btnOpenBackup').addEventListener('click', function () {
+          document.getElementById('backupMsg').textContent = '';
+          document.getElementById('backupConfirmContainer').innerHTML = '';
+          pendingImportPayload = null;
+          updateBackupMediaSummary();
+          document.getElementById('modalBackup').classList.add('open');
+        });
+
+        // 视频墙快速新建 & 搜索 & 独立练声
+        const quickNewInp = document.getElementById('quickNewVideoInput');
+        function handleQuickCreateVideo() {
+          const title = quickNewInp.value.trim();
+          if (!title) { showToast('先写一句话作为视频题目吧'); quickNewInp.focus(); return; }
+          pauseAllOtherMedia(null);
+          const v = createNewVideoRecord(title);
+          state.videos.unshift(v);
+          state.activeVideoId = v.id;
+          state.activePillar = 'what';
+          state.activePracticeId = null;
+          saveState();
+          quickNewInp.value = '';
+          renderCreedAndContinue();
+          renderDiagrams();
+          renderCurrentWork();
+          renderVideoWall();
+          document.getElementById('currentWorkSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast('已新建视频：' + v.title);
+        }
+        document.getElementById('btnQuickCreateVideo').addEventListener('click', handleQuickCreateVideo);
+        quickNewInp.addEventListener('keydown', function (e) { if (e.key === 'Enter') handleQuickCreateVideo(); });
+
+        document.getElementById('wallSearchInput').addEventListener('input', function (e) {
+          wallSearchQuery = e.target.value;
+          renderVideoWall();
+        });
+
+        document.getElementById('btnAddStandalonePractice').addEventListener('click', function () {
+          pauseAllOtherMedia(null);
+          const fresh = createPracticeRecord(null, state.activeDimension, '');
+          state.practices.unshift(fresh);
+          state.activeVideoId = null;
+          state.activePillar = 'how';
+          state.activePracticeId = fresh.id;
+          saveState();
+          renderCreedAndContinue();
+          renderDiagrams();
+          renderCurrentWork();
+          document.getElementById('currentWorkSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast('已进入独立练声（不关联新作品）');
+        });
+
+        // 提词器事件
+        document.getElementById('prompterFontSize').addEventListener('input', function (e) {
+          document.getElementById('prompterStage').style.fontSize = e.target.value + 'px';
+        });
+        document.getElementById('btnPrompterPlay').addEventListener('click', togglePrompterScroll);
+        document.getElementById('btnPrompterClose').addEventListener('click', function () {
+          prompterRunning = false;
+          if (prompterRaf) cancelAnimationFrame(prompterRaf);
+          document.getElementById('prompterOverlay').classList.remove('open');
+        });
+
+        // 备份按钮
+        document.getElementById('btnExportFull').addEventListener('click', function () { exportBackup(true); });
+        document.getElementById('btnExportTextOnly').addEventListener('click', function () { exportBackup(false); });
+        document.getElementById('inputImportJson').addEventListener('change', function (e) {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = function () {
+            const res = validateImportBackup(String(r.result || ''));
+            if (!res.ok) {
+              pendingImportPayload = null;
+              document.getElementById('backupConfirmContainer').innerHTML = '';
+              const msgEl = document.getElementById('backupMsg');
+              msgEl.style.color = 'var(--danger)';
+              msgEl.textContent = res.reason;
+              return;
+            }
+            showImportPreview(res);
+          };
+          r.readAsText(f);
+          e.target.value = '';
+        });
+
+        // 弹窗关闭 & 键盘快捷键
+        document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.getElementById(btn.getAttribute('data-close-modal')).classList.remove('open');
+          });
+        });
+        document.querySelectorAll('.modal-backdrop').forEach(function (bg) {
+          bg.addEventListener('click', function (e) { if (e.target === bg) bg.classList.remove('open'); });
+        });
+        document.addEventListener('keydown', function (e) {
+          const prompterOpen = document.getElementById('prompterOverlay').classList.contains('open');
+          if (prompterOpen && e.code === 'Space') {
+            e.preventDefault();
+            togglePrompterScroll();
+            return;
+          }
+          if (e.key === 'Escape') {
+            if (prompterOpen) {
+              prompterRunning = false;
+              if (prompterRaf) cancelAnimationFrame(prompterRaf);
+              document.getElementById('prompterOverlay').classList.remove('open');
+              return;
+            }
+            const openModal = document.querySelector('.modal-backdrop.open');
+            if (openModal) openModal.classList.remove('open');
+          }
+        });
+
+        // 恢复 IndexedDB Blobs 或首次加载本地 seed.json
+        const bootPromise = hadExisting
+          ? idbHydrateCache()
+          : idbHydrateCache().then(function () { return tryLoadLocalSeedIfEmpty(); });
+
+        bootPromise.then(function () {
+          renderCreedAndContinue();
+          renderDiagrams();
+          renderCurrentWork();
+          renderVideoWall();
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
