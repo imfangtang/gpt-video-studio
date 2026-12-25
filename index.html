@@ -1373,6 +1373,107 @@
       border: 1px solid var(--border-medium);
     }
     .ideas-json-box.is-open { display: block; }
+    .lib-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-subtle);
+      padding: 3px;
+      border-radius: 10px;
+    }
+    .lib-tab-btn {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      padding: 5px 12px;
+      border-radius: 7px;
+      transition: all 140ms var(--ease-out);
+      white-space: nowrap;
+    }
+    .lib-tab-btn:hover { color: var(--text-main); }
+    .lib-tab-btn.is-active {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .clip-filters {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .clip-filter-btn {
+      font-size: 12px;
+      color: var(--text-sub);
+      background: var(--bg-ghost);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: all 140ms var(--ease-out);
+    }
+    .clip-filter-btn:hover { color: var(--text-main); border-color: var(--border-medium); }
+    .clip-filter-btn.is-active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      font-weight: 600;
+    }
+    .clip-slot-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 0 7px;
+      border-radius: 999px;
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+    .clip-slot-badge.slot-opening {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+    .clip-slot-badge.slot-middle {
+      color: var(--slate);
+      background: var(--slate-soft);
+      border: 1px solid var(--slate-border);
+    }
+    .clip-slot-badge.slot-ending {
+      color: var(--sage);
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+    }
+    .clip-practiced-btn {
+      font-size: 11px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-medium);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: all 140ms var(--ease-out);
+    }
+    .clip-practiced-btn:hover { color: var(--text-main); border-color: var(--border-strong); }
+    .clip-practiced-btn.is-done {
+      color: var(--sage);
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+      font-weight: 600;
+    }
+    .clip-detail-block {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      line-height: 1.56;
+      color: var(--text-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .clip-detail-block strong { color: var(--text-main); font-weight: 600; }
 
     /* =========================================================
        5. 视频墙 (#videoWallSection)
@@ -2093,6 +2194,7 @@
           aCopySlice2: '',
           aCopyDone: false,
           aCoreIdeaIds: [],
+          aGoldenClipIds: [],
           aLegoOutline: '',
           // B · 五步闭环与三把尺
           bContract: '7 天小契约',
@@ -2209,6 +2311,174 @@
         return DEFAULT_CORE_IDEAS.map(function (it, idx) { return normalizeCoreIdea(it, idx); });
       }
 
+      const CLIP_SLOT_META = {
+        opening: { label: '开场', order: 1, cls: 'slot-opening' },
+        middle: { label: '中段', order: 2, cls: 'slot-middle' },
+        ending: { label: '收尾', order: 3, cls: 'slot-ending' }
+      };
+
+      const DEFAULT_GOLDEN_CLIPS = [
+        {
+          id: 'clip_seed_01',
+          slot: 'opening',
+          title: '实景报时 + 自曝两次失败 + 反转脱罪',
+          source: '一口新饭',
+          sourceUrl: 'https://www.youtube.com/watch?v=4zXTyc2ZjXM&t=41s',
+          timestamp: '00:41–02:00',
+          move: '先报当下真实时间并自曝两次惨败卸掉防备，再反常识替观众“脱罪”（不是意志力差，而是没找对即时反馈）。',
+          transcriptSnippet: '现在是早上 5 点 15。这次之前我有过两次失败尝试，想 4 点起床但每次不到一周就放弃。我们总听名人早起，以为是早起导致成功，可好处不立竿见影时，光靠意志力撑不住，我就是那个“常立志”的失败者。但有没有一种可能，他们不是“立常志”，而是“无利不起早”？',
+          filmingTip: '手机架在书桌前平视露脸，开头自然报当下时间或扫 2 秒桌面真实环境；说到“我就是那个失败者”自嘲一笑，停半拍抛反常识问句。',
+          aiReuseExample: '现在是晚上 10 点半，我坐在电脑前。用 Codex 之前，我也试过好几次让 ChatGPT 列学习计划，每次过三天就废了。后来发现不是我懒，是聊天 AI 只会出主意，最后动手的还是你自己。',
+          practiced: false
+        },
+        {
+          id: 'clip_seed_02',
+          slot: 'opening',
+          title: '30 秒卸包袱 + 抛路线图',
+          source: 'Aprilynne Alter',
+          sourceUrl: 'https://www.youtube.com/watch?v=ZWKxukGWF5U&t=0s',
+          timestamp: '00:00–00:48',
+          move: '先肯定观众迈出第一步，用“不必完美，只要存在就行”拆掉畏难包袱，最后抛出极简步数框架和一杯热饮的轻松仪式感。',
+          transcriptSnippet: '所以，你想开个 YouTube 频道，首先恭喜你。第一个视频可能让人望而生畏，觉得自己还没准备好。但关键是——你不必准备好，你的第一个视频不必完美，只要存在就行。今天我把你需要的一切整理成了一个简单的五步框架，拿杯热饮，我们直接进第一步。',
+          filmingTip: '白天窗边自然光直视镜头；说到“你不必准备好”身体微倾、放慢语速；报步数时侧边弹出极简纯白步骤清单。',
+          aiReuseExample: '一看到 Codex 满屏英文就发怵，觉得自己不懂代码还没准备好？关键是——你第一天根本不需要懂代码，只要先跑通一个真实小任务就行。今天三步带完，拿杯水，我们直接进第一步。',
+          practiced: false
+        },
+        {
+          id: 'clip_seed_03',
+          slot: 'opening',
+          title: '五步零废话开场',
+          source: 'Kallaway',
+          sourceUrl: 'https://www.youtube.com/watch?v=7I50PECz7SU&t=0s',
+          timestamp: '00:00–00:41',
+          move: '按「点题确认 → 戳误区 → 反常识破局 → 预告步数 → 一句话顺带自证」5 块积木 45 秒锁人，治好一上来先自我介绍就掉粉的毛病。',
+          transcriptSnippet: '今天咱们聊聊怎么写出炸裂的脚本。很多人觉得这是玄学艺术，但我拆了全行业几百个顶流，发现他们用的竟然是同一套写稿流程。今天我把这套五步框架摊开讲。顺便说一句，我是 Kallaway，全网做过 10 亿播放。废话不多说，直接开干！',
+          filmingTip: '前 15 秒露脸直讲痛点；中间切 5 秒电脑录屏快速扫过成品；后 15 秒切回露脸（放大 10% 跳切），一句话报家门直接进正片。',
+          aiReuseExample: '很多人觉得用不好 AI 是不会背高级提示词。但我拿 Codex 跑完真实项目才发现，普通人用顺手全靠同一套三步跑通法。顺便说一句，我是方糖，不是程序员，就是天天拿 AI 替自己省事的普通人。直接看屏幕！',
+          practiced: false
+        },
+        {
+          id: 'clip_seed_04',
+          slot: 'opening',
+          title: '零浮夸实验开场 + 现实赌注',
+          source: 'Tom Gregory',
+          sourceUrl: 'https://www.youtube.com/watch?v=fD7aXhU91eM&t=0s',
+          timestamp: '00:00–01:25',
+          move: '用“时间 + 硬核投入数字 + 值不值悬念 + 身边现实压力 + 抛第一个问题”五步，零浮夸立住真实实验。',
+          transcriptSnippet: '今年夏天我花了 100 天做纪录片频道，投入 500 多小时、发 14 条片、拿了近百万播放，今天把真实结果摊开看值不值。4 月我快没钱了，决定前给自己定了个底线：先发够 6 条新片。第一个问题是：第一条到底拍什么？',
+          filmingTip: '书桌前自然光露脸，念到 3 个投入数字时屏幕下方打 3 个干净白字；穿插 2 次 3 秒电脑录屏（旧计划/聊天记录），切回露脸抛问题进正文。',
+          aiReuseExample: '过去 14 天，我把整理素材、改网页、拆脚本全交给 Codex，折腾了 35 小时、跑了 40 多轮对话，今天把真实账本摊开看值不值。第一个问题是：第一步怎么让它听懂人话？',
+          practiced: false
+        },
+        {
+          id: 'clip_seed_05',
+          slot: 'middle',
+          title: '迫切真问题 + 口语缓冲 + 成就感细节',
+          source: '一口新饭',
+          sourceUrl: 'https://www.youtube.com/watch?v=4zXTyc2ZjXM&t=143s',
+          timestamp: '02:23–03:52',
+          move: '讲清自己急迫要解决的真事，加一句“这里不要误会我意思啊，不是别的不对，是当时我不需要”防说教，再用具体瞬间带出成就感。',
+          transcriptSnippet: '这次成功是因为我迫切需要学做动画，现成模板满足不了我。每天学完当天就能用，马上尝到甜头。以前失败是在做别人说该做的事（冥想、运动）——这里不要误会我意思啊，我不是说这些不好，是当时我不需要。每次学完看表才早上 8 点多，特别有成就感。',
+          filmingTip: '露脸自然聊自己的真麻烦；说到“这里不要误会我意思啊”微微摆手放软语气；说到成就感瞬间切 3 秒实景/成品特写。',
+          aiReuseExample: '以前我照着教程学了一堆复杂配置，全白学了。这里别误会啊，不是那些功能不好，是我当时根本用不上——直到录屏前老忘关私人项目，我让 Codex 3 分钟做了个检查单，当场用上才算真正开窍。',
+          practiced: false
+        },
+        {
+          id: 'clip_seed_06',
+          slot: 'middle',
+          title: '自曝糗事 + 3 土办法 + 切 5 秒 NG 原片',
+          source: 'Aprilynne Alter',
+          sourceUrl: 'https://www.youtube.com/watch?v=ZWKxukGWF5U&t=563s',
+          timestamp: '09:23–10:35',
+          move: '先自曝早期很狼狈，给 3 条傻瓜级土办法，最后硬切 5 秒自己刚拍的真实卡壳/报错原片证明“出错真没关系”，零成本打穿防备。',
+          transcriptSnippet: '我拍最初几条时僵硬得忘了怎么当正常人。给你 3 个小习惯：先练几遍、直视镜头、开录前先闲聊热身。最大的秘诀是出错完全没关系，剪辑是安全网——来看我刚才的原始素材【切 5 秒卡壳 NG 原片】看，这完全正常，不用给自己太大压力。',
+          filmingTip: '露脸比 1/2/3 手势；说到“来看一下”直接硬切 5 秒你真实的卡壳原片或 Codex 红字报错录屏，左上角加极简小标签「真实翻车现场」，再切回笑着收尾。',
+          aiReuseExample: '我刚开 Codex 黑框也发懵，照着这 3 个土办法就行：先建空测试夹、说大白话、报错别关窗。你看我刚才录这期时它一样弹了一屏红字：【切 5 秒报错+一句大白话让它秒修】看，一分钟修好，完全不用慌。',
+          practiced: false
+        },
+        {
+          id: 'clip_seed_07',
+          slot: 'middle',
+          title: '替观众抬杠 + 跨界神类比 + 轻引流',
+          source: 'Kallaway',
+          sourceUrl: 'https://www.youtube.com/watch?v=7I50PECz7SU&t=768s',
+          timestamp: '12:48–14:14',
+          move: '主动替观众唱反调（你肯定会想……），用正反逻辑讲透原因，再甩一个人人秒懂的生活跨界类比制造顿悟，顺手轻带免费模板。',
+          transcriptSnippet: '你肯定会想：观众一直在流失，干嘛不把最好的干货放第一个？因为大脑按趋势判断：第二个比第一个猛才会留下来，就像音乐专辑 10 亿播放的主打歌从不放第 1 首而放第 3、4 首。免费资料在简介里。',
+          filmingTip: '前 15 秒露脸挑眉模仿观众发问；中段切电脑白板打「错误做法↘ vs 正确做法↗」极简对照；切回露脸放慢语速讲生活类比。',
+          aiReuseExample: '你肯定会想：用 Codex 图省事，干嘛不一口气让它写完，非要先花 2 分钟对齐方案？就像去理发，你不会闭眼说“师傅看着剪个帅的”吧？先对齐再下剪刀，能省掉 80% 返工——我常用的对齐模板放简介里了。',
+          practiced: false
+        },
+        {
+          id: 'clip_seed_08',
+          slot: 'middle',
+          title: '省流声明 + 暴涨飘了 → 照抄惨败',
+          source: 'Tom Gregory',
+          sourceUrl: 'https://www.youtube.com/watch?v=fD7aXhU91eM&t=192s',
+          timestamp: '03:12–04:36',
+          move: '先明说“跳过流水账”，晒一次爽到飘的成功，紧接一次照抄却惨败的暴击，冷静揪出真卡点——1 分钟救活中段留存。',
+          transcriptSnippet: '我不会把每条视频挨个念一遍，但第二条必须说：前 30 天拿了 25.7 万播放，我整个人飘了，以为照抄就行；结果同样流程拍第三条只有 1,500 播放直接懵了。冷静后发现真问题出在太慢，必须改打法。',
+          filmingTip: '露脸摊手说“不念流水账”；切 5 秒 AI 丝滑成功的录屏，切回露脸笑自己飘了；停半秒再切翻车/胡编录屏制造反差，最后冷静指出真卡点。',
+          aiReuseExample: '我不会把测的十几个指令全念一遍，但第二个必须看。那天它 3 分钟理出完美大纲我真飘了，结果第二天照抄换份文件，它漏掉一半重点还胡编三段——后来才明白，真问题不是模型笨，是一次派的活太多。',
+          practiced: false
+        },
+        {
+          id: 'clip_seed_09',
+          slot: 'middle',
+          title: 'AI 翻车原地翻盘：实习生类比 + 心得 1',
+          source: 'Ali Abdaal',
+          sourceUrl: 'https://www.youtube.com/watch?v=C0jOKDJtK9s&t=1396s',
+          timestamp: '23:16–24:46',
+          move: 'AI 跑出垃圾结果时绝不遮丑剪掉，用「认边界 → 类比人类实习生 → 反讽一键党 → 提炼第 1 条心得」四连招原地翻盘成全片高光。',
+          transcriptSnippet: '直接丢 10G 素材让 AI 一键剪出大片，今天还不行。就像招人类新剪辑师试稿，你也不会扔 10 分钟素材让他顺便编故事。我不想做那种试一次不行就骂 AI 垃圾的人——第 1 条心得：把 AI 当人类同事，派你会派给人类且交代清楚的任务。',
+          filmingTip: '前 10 秒定格在 AI 丑输出/报错录屏 + 小窗露脸自嘲一笑；中段切全屏近景露脸讲“招实习生”类比；最后 15 秒底部叠加黑底白字「心得 1」总结条。',
+          aiReuseExample: '刚才把乱七八糟一整个文件夹直接甩给 Codex 写周报，格式全崩了。真不能怪它，你招个实习生也不会扔 50 个没命名的文件说“你看着办”吧？心得 1：把活拆成你会派给实习生的单个小步骤。',
+          practiced: false
+        },
+        {
+          id: 'clip_seed_10',
+          slot: 'ending',
+          title: '终局验货打假 + 滚屏晒 20 轮记录',
+          source: 'Ali Abdaal',
+          sourceUrl: 'https://www.youtube.com/watch?v=C0jOKDJtK9s&t=2691s',
+          timestamp: '44:51–45:47',
+          move: '展示成品后主动戳破“一键生成”幻想，滚屏晒出十几二十轮真实对话记录，落回克制的“人 + AI 才是甜点区”定论。',
+          transcriptSnippet: '同伴问：“这是一句话跑出来的吗？”Ali 大笑：“当然不是，大概改了 20 轮。”（边滑屏幕聊天记录）你看往下拉全是来回沟通，脏活它干，我只给小提示。跟人类专业剪辑师比还有差距，但“人类 + AI”就是现在最舒服的甜点区。',
+          filmingTip: '对着镜头替弹幕问出“这是一句话生成的吗？”；切 3–5 秒电脑录屏一口气从头滑到尾展示真实对话长度；切回露脸 15 秒给实在定论。',
+          aiReuseExample: '成品跑出来了，弹幕肯定有人问：这是一句话跑出来的吗？当然不是，前前后后改了 18 轮。你看我屏幕往下滑，全是我一句句大白话磨出来的。跟专业程序员手写有差距，但“你定标准 + AI 干苦力”对普通人已经太香了。',
+          practiced: false
+        }
+      ];
+
+      function normalizeGoldenClip(raw, idx) {
+        if (!raw || typeof raw !== 'object') return null;
+        const title = String(raw.title || '').trim();
+        const move = String(raw.move || '').trim();
+        if (!title && !move) return null;
+        const rawSlot = String(raw.slot || '').toLowerCase();
+        const slot = (rawSlot === 'opening' || rawSlot === 'middle' || rawSlot === 'ending')
+          ? rawSlot
+          : (String(raw.roleTag || '').indexOf('开场') !== -1 ? 'opening' : (String(raw.roleTag || '').indexOf('收尾') !== -1 || String(raw.roleTag || '').indexOf('终局') !== -1 ? 'ending' : 'middle'));
+        return {
+          id: raw.id ? String(raw.id) : uid('clip'),
+          slot: slot,
+          title: title || move.slice(0, 20),
+          source: String(raw.source || '自建切片').trim(),
+          sourceUrl: safeExternalUrl(raw.sourceUrl || ''),
+          timestamp: String(raw.timestamp || '').trim(),
+          move: move,
+          transcriptSnippet: String(raw.transcriptSnippet || '').trim(),
+          filmingTip: String(raw.filmingTip || '').trim(),
+          aiReuseExample: String(raw.aiReuseExample || '').trim(),
+          practiced: Boolean(raw.practiced),
+          createdAt: typeof raw.createdAt === 'number' ? raw.createdAt : (Date.now() - (idx || 0) * 1000)
+        };
+      }
+
+      function cloneDefaultGoldenClips() {
+        return DEFAULT_GOLDEN_CLIPS.map(function (it, idx) { return normalizeGoldenClip(it, idx); });
+      }
+
       function createEmptyState() {
         return {
           appId: APP_ID,
@@ -2216,10 +2486,12 @@
           studioVersion: 'V2.0',
           seedImported: false,
           coreIdeasSeeded: true,
+          goldenClipsSeeded: true,
           creedMigratedNotice: false,
           creed: Object.assign({}, DEFAULT_CREED),
           targets: DEFAULT_TARGETS.map(function (t) { return Object.assign({}, t); }),
           coreIdeas: cloneDefaultCoreIdeas(),
+          goldenClips: cloneDefaultGoldenClips(),
           videos: [],
           practices: [],
           experiences: [],
@@ -2529,6 +2801,7 @@
         if (!Array.isArray(merged.publishRecords)) merged.publishRecords = [];
         if (!Array.isArray(merged.responses)) merged.responses = [];
         if (!Array.isArray(merged.aCoreIdeaIds)) merged.aCoreIdeaIds = [];
+        if (!Array.isArray(merged.aGoldenClipIds)) merged.aGoldenClipIds = [];
         merged.bSteps = Object.assign({ plan: false, script: false, shoot: false, edit: false, cover: false }, (v && v.bSteps) || {});
         merged.bRulers = Object.assign({ click: false, watch: false, remember: false }, (v && v.bRulers) || {});
         merged.bRulerNotes = Object.assign({ click: '', watch: '', remember: '' }, (v && v.bRulerNotes) || {});
@@ -2585,6 +2858,16 @@
           if (next.coreIdeas.length === 0 && !next.coreIdeasSeeded) {
             next.coreIdeas = cloneDefaultCoreIdeas();
             next.coreIdeasSeeded = true;
+          }
+        }
+        if (!Array.isArray(next.goldenClips)) {
+          next.goldenClips = cloneDefaultGoldenClips();
+          next.goldenClipsSeeded = true;
+        } else {
+          next.goldenClips = next.goldenClips.map(normalizeGoldenClip).filter(Boolean);
+          if (next.goldenClips.length === 0 && !next.goldenClipsSeeded) {
+            next.goldenClips = cloneDefaultGoldenClips();
+            next.goldenClipsSeeded = true;
           }
         }
         if (!Array.isArray(next.practices)) next.practices = [];
@@ -3345,6 +3628,21 @@
 
       /* ---------- Tab 2: A · 拆解与手抄 ---------- */
       function renderPillarAHtml(video) {
+        const clipsHtml = state.goldenClips.length === 0
+          ? '<div style="font-size:12.5px; color:var(--text-muted); padding:10px 12px; border-radius:8px; border:1px dashed var(--border-medium);">黄金切片库还是空的。去下方「黄金切片库」恢复默认或新增切片，这里就能直接勾选拼成视频骨架。</div>'
+          : '<div class="checklist-row" style="margin:4px 0 6px;">' +
+              state.goldenClips.map(function (clip) {
+                const checked = video.aGoldenClipIds.indexOf(clip.id) !== -1;
+                const sm = CLIP_SLOT_META[clip.slot] || CLIP_SLOT_META.middle;
+                return (
+                  '<label class="check-chip' + (checked ? ' is-checked' : '') + '">' +
+                    '<input type="checkbox" data-pick-clip="' + escapeHtml(clip.id) + '"' + (checked ? ' checked' : '') + ' />' +
+                    '<span>[' + sm.label + '] ' + escapeHtml(clip.title) + (clip.practiced ? ' ✓' : '') + '</span>' +
+                  '</label>'
+                );
+              }).join('') +
+            '</div>';
+
         const ideasHtml = state.coreIdeas.length === 0
           ? '<div style="font-size:12.5px; color:var(--text-muted); padding:10px 12px; border-radius:8px; border:1px dashed var(--border-medium);">金句库还是空的。去下方「我的核心观点金句库」记几条你真认同的观点，这里就能直接勾选拼大纲。</div>'
           : '<div class="checklist-row" style="margin:4px 0 6px;">' +
@@ -3402,15 +3700,25 @@
           '</div>' +
           '<div class="form-group">' +
             '<div class="form-label">' +
-              '<span>勾选本期用到的核心观点（来自金句库）</span>' +
+              '<span>勾选本期要拼接的黄金切片（视频表达乐高）</span>' +
+              '<button type="button" class="btn-subtle" id="btnJumpClipsFromA">去管理黄金切片库 ↗</button>' +
+            '</div>' +
+            clipsHtml +
+          '</div>' +
+          '<div class="form-group">' +
+            '<div class="form-label">' +
+              '<span>勾选本期用到的核心观点（文字金句库）</span>' +
               '<button type="button" class="btn-subtle" id="btnJumpIdeasFromA">去管理金句库 ↗</button>' +
             '</div>' +
             ideasHtml +
           '</div>' +
           '<div class="form-group" style="margin-bottom:0;">' +
             '<div class="form-label">' +
-              '<span>表达乐高大纲<span class="opt">痛点 / 例子 / 故事 / 比喻 / 结论</span></span>' +
-              '<button type="button" class="btn-outline-accent" id="btnInsertIdeasToOutline" style="padding:3px 10px; font-size:12px;">把勾选观点插入大纲</button>' +
+              '<span>表达乐高大纲<span class="opt">黄金切片骨架 + 痛点 / 例子 / 故事 / 比喻 / 结论</span></span>' +
+              '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+                '<button type="button" class="btn-outline-accent" id="btnInsertClipsToOutline" style="padding:3px 10px; font-size:12px;">把勾选切片拼进大纲</button>' +
+                '<button type="button" class="btn-subtle" id="btnInsertIdeasToOutline" style="padding:3px 10px; font-size:12px;">插入勾选观点</button>' +
+              '</div>' +
             '</div>' +
             '<textarea id="inputALegoOutline" class="textarea-field" style="min-height:110px;" placeholder="1. 痛点：\n2. 我的真实实验故事：\n3. 例子 / 前后对比：\n4. 比喻：\n5. 收口一句话：">' + escapeHtml(video.aLegoOutline) + '</textarea>' +
           '</div>'
@@ -3901,6 +4209,48 @@
             });
           }
 
+          document.querySelectorAll('[data-pick-clip]').forEach(function (chk) {
+            chk.addEventListener('change', function () {
+              const id = chk.getAttribute('data-pick-clip');
+              const pos = video.aGoldenClipIds.indexOf(id);
+              if (chk.checked && pos === -1) video.aGoldenClipIds.push(id);
+              if (!chk.checked && pos !== -1) video.aGoldenClipIds.splice(pos, 1);
+              video.updatedAt = Date.now();
+              saveState();
+              renderCurrentWork();
+              renderCoreIdeasSection();
+            });
+          });
+
+          const btnJumpClips = document.getElementById('btnJumpClipsFromA');
+          if (btnJumpClips) btnJumpClips.addEventListener('click', function () {
+            activeLibraryTab = 'clips';
+            renderCoreIdeasSection();
+            document.getElementById('coreIdeasSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+
+          const btnInsClips = document.getElementById('btnInsertClipsToOutline');
+          if (btnInsClips) btnInsClips.addEventListener('click', function () {
+            const picked = state.goldenClips
+              .filter(function (c) { return video.aGoldenClipIds.indexOf(c.id) !== -1; })
+              .sort(function (a, b) {
+                return ((CLIP_SLOT_META[a.slot] || CLIP_SLOT_META.middle).order) - ((CLIP_SLOT_META[b.slot] || CLIP_SLOT_META.middle).order);
+              });
+            if (picked.length === 0) { showToast('先勾选至少 1 块黄金切片'); return; }
+            const block = '【本期拼接的黄金切片骨架】\n' + picked.map(function (c, i) {
+              const sm = CLIP_SLOT_META[c.slot] || CLIP_SLOT_META.middle;
+              return (i + 1) + '. [' + sm.label + '] ' + c.title + '（' + c.source + (c.timestamp ? ' ' + c.timestamp : '') + '）\n' +
+                '   - 偷这招：' + c.move + '\n' +
+                (c.filmingTip ? '   - 怎么拍：' + c.filmingTip + '\n' : '') +
+                (c.aiReuseExample ? '   - AI 套用思路：' + c.aiReuseExample : '');
+            }).join('\n');
+            video.aLegoOutline = video.aLegoOutline.trim() ? (video.aLegoOutline.trim() + '\n\n' + block) : block;
+            video.updatedAt = Date.now();
+            saveState();
+            renderCurrentWork();
+            showToast('已按开场→中段→收尾拼进大纲');
+          });
+
           document.querySelectorAll('[data-pick-idea]').forEach(function (chk) {
             chk.addEventListener('change', function () {
               const id = chk.getAttribute('data-pick-idea');
@@ -3916,6 +4266,8 @@
 
           const btnJumpIdeas = document.getElementById('btnJumpIdeasFromA');
           if (btnJumpIdeas) btnJumpIdeas.addEventListener('click', function () {
+            activeLibraryTab = 'ideas';
+            renderCoreIdeasSection();
             document.getElementById('coreIdeasSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
             setTimeout(function () {
               const inp = document.getElementById('inputNewCoreIdea');
@@ -4404,8 +4756,14 @@
       }
 
       /* =========================================================
-         9. 核心观点金句库（8–10 条极简卡片：支持编辑替换 + JSON 批量导入）
+         9. 表达乐高双库：黄金切片库（视频乐高） + 核心观点金句库（文字乐高）
          ========================================================= */
+      let activeLibraryTab = 'clips'; // 'clips' | 'ideas'
+      let activeClipFilter = 'all';   // 'all' | 'opening' | 'middle' | 'ending' | 'todo' | 'done'
+      let expandedClipIds = {};
+      let editingClipId = null;
+      let clipAddBoxOpen = false;
+      let clipJsonBoxOpen = false;
       let editingCoreIdeaId = null;
       let ideasJsonBoxOpen = false;
 
@@ -4413,7 +4771,367 @@
         const sec = document.getElementById('coreIdeasSection');
         if (!sec) return;
         const video = getActiveVideo();
-        const cnt = state.coreIdeas.length;
+        const clipCnt = state.goldenClips.length;
+        const practicedCnt = state.goldenClips.filter(function (c) { return c.practiced; }).length;
+        const ideaCnt = state.coreIdeas.length;
+
+        const libTabsHtml =
+          '<div class="lib-tabs" role="tablist">' +
+            '<button type="button" class="lib-tab-btn' + (activeLibraryTab === 'clips' ? ' is-active' : '') + '" data-lib-tab="clips">黄金切片库（' + clipCnt + ' 块 · 已练 ' + practicedCnt + '）</button>' +
+            '<button type="button" class="lib-tab-btn' + (activeLibraryTab === 'ideas' ? ' is-active' : '') + '" data-lib-tab="ideas">核心观点金句库（' + ideaCnt + '/10）</button>' +
+          '</div>';
+
+        if (activeLibraryTab === 'clips') {
+          const filtered = state.goldenClips.filter(function (c) {
+            if (activeClipFilter === 'all') return true;
+            if (activeClipFilter === 'todo') return !c.practiced;
+            if (activeClipFilter === 'done') return c.practiced;
+            return c.slot === activeClipFilter;
+          });
+          const cntOpening = state.goldenClips.filter(function (c) { return c.slot === 'opening'; }).length;
+          const cntMiddle = state.goldenClips.filter(function (c) { return c.slot === 'middle'; }).length;
+          const cntEnding = state.goldenClips.filter(function (c) { return c.slot === 'ending'; }).length;
+
+          const filtersHtml =
+            '<div class="clip-filters">' +
+              [
+                { k: 'all', label: '全部 (' + clipCnt + ')' },
+                { k: 'opening', label: '开场 (' + cntOpening + ')' },
+                { k: 'middle', label: '中段 (' + cntMiddle + ')' },
+                { k: 'ending', label: '收尾 (' + cntEnding + ')' },
+                { k: 'todo', label: '待练 (' + (clipCnt - practicedCnt) + ')' },
+                { k: 'done', label: '已练熟 (' + practicedCnt + ')' }
+              ].map(function (f) {
+                return '<button type="button" class="clip-filter-btn' + (activeClipFilter === f.k ? ' is-active' : '') + '" data-clip-filter="' + f.k + '">' + f.label + '</button>';
+              }).join('') +
+            '</div>';
+
+          const clipListHtml = filtered.length === 0
+            ? '<div style="padding:18px 14px; border:1px dashed var(--border-medium); border-radius:10px; font-size:13px; color:var(--text-muted); text-align:center;">当前筛选下还没有黄金切片。切换筛选、点「＋ 新建切片」或「恢复 10 块默认」。</div>'
+            : '<div class="ideas-list">' +
+                filtered.map(function (clip) {
+                  const sm = CLIP_SLOT_META[clip.slot] || CLIP_SLOT_META.middle;
+                  const picked = video && video.aGoldenClipIds.indexOf(clip.id) !== -1;
+                  const expanded = Boolean(expandedClipIds[clip.id]);
+
+                  if (editingClipId === clip.id) {
+                    return (
+                      '<div class="idea-item is-picked">' +
+                        '<div class="idea-edit-box">' +
+                          '<div class="idea-edit-row">' +
+                            '<select class="select-field" style="font-size:12.5px; padding:4px 8px;" data-edit-clip-slot="' + escapeHtml(clip.id) + '">' +
+                              '<option value="opening"' + (clip.slot === 'opening' ? ' selected' : '') + '>开场切片</option>' +
+                              '<option value="middle"' + (clip.slot === 'middle' ? ' selected' : '') + '>中段切片</option>' +
+                              '<option value="ending"' + (clip.slot === 'ending' ? ' selected' : '') + '>收尾切片</option>' +
+                            '</select>' +
+                            '<input type="text" class="input-field" style="font-size:12.5px; padding:5px 8px;" data-edit-clip-title="' + escapeHtml(clip.id) + '" placeholder="切片标题…" value="' + escapeHtml(clip.title) + '" />' +
+                          '</div>' +
+                          '<div class="idea-edit-row">' +
+                            '<input type="text" class="input-field" style="font-size:12px; padding:5px 8px;" data-edit-clip-source="' + escapeHtml(clip.id) + '" placeholder="来源博主…" value="' + escapeHtml(clip.source) + '" />' +
+                            '<input type="text" class="input-field" style="font-size:12px; padding:5px 8px;" data-edit-clip-ts="' + escapeHtml(clip.id) + '" placeholder="时间戳（如 00:41–02:00）" value="' + escapeHtml(clip.timestamp) + '" />' +
+                          '</div>' +
+                          '<input type="url" class="input-field" style="font-size:12px; padding:5px 8px;" data-edit-clip-url="' + escapeHtml(clip.id) + '" placeholder="原片链接（可带 &t=41s 直跳该秒）…" value="' + escapeHtml(clip.sourceUrl) + '" />' +
+                          '<textarea class="textarea-field" style="min-height:54px; font-size:12.5px; padding:6px 8px;" data-edit-clip-move="' + escapeHtml(clip.id) + '" placeholder="偷哪一招（一句话大白话）…">' + escapeHtml(clip.move) + '</textarea>' +
+                          '<textarea class="textarea-field" style="min-height:54px; font-size:12.5px; padding:6px 8px;" data-edit-clip-film="' + escapeHtml(clip.id) + '" placeholder="手机+电脑零成本拍法…">' + escapeHtml(clip.filmingTip) + '</textarea>' +
+                          '<textarea class="textarea-field" style="min-height:58px; font-size:12.5px; padding:6px 8px;" data-edit-clip-ai="' + escapeHtml(clip.id) + '" placeholder="方糖 AI/Codex 套用示范…">' + escapeHtml(clip.aiReuseExample) + '</textarea>' +
+                          '<textarea class="textarea-field" style="min-height:58px; font-size:12.5px; padding:6px 8px;" data-edit-clip-text="' + escapeHtml(clip.id) + '" placeholder="原片口播精华（供手抄和读）…">' + escapeHtml(clip.transcriptSnippet) + '</textarea>' +
+                          '<div style="display:flex; justify-content:flex-end; gap:6px;">' +
+                            '<button type="button" class="btn-subtle" style="padding:2px 9px; font-size:11.5px;" data-cancel-edit-clip="1">取消</button>' +
+                            '<button type="button" class="btn-primary" style="padding:2px 10px; font-size:11.5px;" data-save-edit-clip="' + escapeHtml(clip.id) + '">保存替换</button>' +
+                          '</div>' +
+                        '</div>' +
+                      '</div>'
+                    );
+                  }
+
+                  const safeSrc = safeExternalUrl(clip.sourceUrl);
+                  const srcBadge = safeSrc
+                    ? '<a class="abc-ref-link" href="' + escapeHtml(safeSrc) + '" target="_blank" rel="noopener noreferrer" title="新标签页直跳原片该时间点">' + escapeHtml(clip.source + (clip.timestamp ? ' ' + clip.timestamp : '')) + ' ↗</a>'
+                    : '<span class="idea-item-source">' + escapeHtml(clip.source + (clip.timestamp ? ' ' + clip.timestamp : '')) + '</span>';
+
+                  const detailHtml = expanded
+                    ? '<div class="clip-detail-block">' +
+                        (clip.transcriptSnippet ? '<div><strong>原片口播精华：</strong>' + escapeHtml(clip.transcriptSnippet) + '</div>' : '') +
+                        (clip.aiReuseExample ? '<div><strong>方糖 AI 套用示范：</strong>' + escapeHtml(clip.aiReuseExample) + '</div>' : '') +
+                      '</div>'
+                    : '';
+
+                  return (
+                    '<div class="idea-item' + (picked ? ' is-picked' : '') + '">' +
+                      (video
+                        ? '<input type="checkbox" title="勾选拼进当前视频" data-sec-pick-clip="' + escapeHtml(clip.id) + '"' + (picked ? ' checked' : '') + ' />'
+                        : '') +
+                      '<div class="idea-item-body">' +
+                        '<div class="idea-item-head" style="justify-content:space-between;">' +
+                          '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0;">' +
+                            '<span class="clip-slot-badge ' + sm.cls + '">' + sm.label + '</span>' +
+                            '<span class="idea-item-title">' + escapeHtml(clip.title) + '</span>' +
+                          '</div>' +
+                          '<button type="button" class="clip-practiced-btn' + (clip.practiced ? ' is-done' : '') + '" data-toggle-clip-practiced="' + escapeHtml(clip.id) + '">' + (clip.practiced ? '✓ 已练熟' : '标为已练熟') + '</button>' +
+                        '</div>' +
+                        '<div style="margin-bottom:4px; font-size:11.5px; color:var(--text-muted);">原片直达：' + srcBadge + '</div>' +
+                        '<div class="idea-item-text" style="font-family:var(--font-sans); font-size:13px;"><strong>偷这招：</strong>' + escapeHtml(clip.move) + '</div>' +
+                        (clip.filmingTip ? '<div class="idea-item-usage"><strong>怎么拍：</strong>' + escapeHtml(clip.filmingTip) + '</div>' : '') +
+                        detailHtml +
+                        '<div class="idea-item-meta">' +
+                          '<button type="button" class="btn-subtle" style="padding:1px 8px; font-size:11px;" data-toggle-clip-detail="' + escapeHtml(clip.id) + '">' + (expanded ? '收起原话与示范' : '展开原话与 AI 示范') + '</button>' +
+                          '<div style="display:flex; gap:4px;">' +
+                            '<button type="button" class="btn-subtle" style="padding:1px 7px; font-size:11px;" data-edit-clip="' + escapeHtml(clip.id) + '">替换</button>' +
+                            '<button type="button" class="btn-subtle" style="padding:1px 7px; font-size:11px;" data-copy-clip="' + escapeHtml(clip.id) + '">复制示范</button>' +
+                            '<button type="button" class="btn-danger-text" style="padding:1px 6px; font-size:11px;" data-del-clip="' + escapeHtml(clip.id) + '">删</button>' +
+                          '</div>' +
+                        '</div>' +
+                      '</div>' +
+                    '</div>'
+                  );
+                }).join('') +
+              '</div>';
+
+          sec.innerHTML =
+            '<div class="ideas-card">' +
+              '<div class="ideas-head">' +
+                '<div class="ideas-title-wrap">' +
+                  libTabsHtml +
+                '</div>' +
+                '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
+                  '<span style="font-size:12px; color:var(--text-muted); margin-right:2px;">' + (video ? '勾选可直接拼进「' + escapeHtml(video.title) + '」' : '点蓝链直跳原片时间点，练熟一块拼一条新视频') + '</span>' +
+                  '<button type="button" class="btn-primary" id="btnToggleAddClip" style="font-size:12px; padding:4px 10px;">＋ 新建切片</button>' +
+                  '<button type="button" class="btn-subtle" id="btnToggleClipJson" style="font-size:12px; padding:3px 9px;">导入 JSON</button>' +
+                  '<button type="button" class="btn-subtle" id="btnResetDefaultClips" style="font-size:12px; padding:3px 9px;">恢复 10 块默认</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ideas-json-box' + (clipAddBoxOpen ? ' is-open' : '') + '" id="clipAddBox">' +
+                '<div style="font-size:12.5px; font-weight:600; color:var(--text-main); margin-bottom:8px;">新增 1 块黄金切片（比如林爻 Codex 教程）</div>' +
+                '<div class="idea-edit-box">' +
+                  '<div class="idea-edit-row">' +
+                    '<select id="newClipSlot" class="select-field" style="font-size:12.5px; padding:5px 8px;">' +
+                      '<option value="opening">开场切片</option>' +
+                      '<option value="middle" selected>中段切片</option>' +
+                      '<option value="ending">收尾切片</option>' +
+                    '</select>' +
+                    '<input id="newClipTitle" type="text" class="input-field" style="font-size:12.5px; padding:5px 8px;" placeholder="切片名（如：文件夹从1变2快切演示）" />' +
+                  '</div>' +
+                  '<div class="idea-edit-row">' +
+                    '<input id="newClipSource" type="text" class="input-field" style="font-size:12px; padding:5px 8px;" placeholder="来源博主（如：林爻 Codex 教程）" />' +
+                    '<input id="newClipTs" type="text" class="input-field" style="font-size:12px; padding:5px 8px;" placeholder="时间戳（如 01:15–02:05）" />' +
+                  '</div>' +
+                  '<input id="newClipUrl" type="url" class="input-field" style="font-size:12px; padding:5px 8px;" placeholder="原片链接（选填，带 &t=秒数 可直跳）" />' +
+                  '<textarea id="newClipMove" class="textarea-field" style="min-height:52px; font-size:12.5px; padding:6px 8px;" placeholder="偷哪一招（一句话说明这段起什么作用）…"></textarea>' +
+                  '<textarea id="newClipFilm" class="textarea-field" style="min-height:52px; font-size:12.5px; padding:6px 8px;" placeholder="怎么拍（手机+电脑零成本复刻动作）…"></textarea>' +
+                  '<textarea id="newClipAi" class="textarea-field" style="min-height:52px; font-size:12.5px; padding:6px 8px;" placeholder="套进方糖 AI/Codex 真实内容怎么讲（选填）…"></textarea>' +
+                  '<div style="display:flex; justify-content:flex-end; gap:8px;">' +
+                    '<button type="button" class="btn-subtle" id="btnCancelAddClip">取消</button>' +
+                    '<button type="button" class="btn-primary" id="btnSaveAddClip">加入黄金切片库</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ideas-json-box' + (clipJsonBoxOpen ? ' is-open' : '') + '" id="clipJsonBox">' +
+                '<div style="font-size:12px; color:var(--text-sub); margin-bottom:6px;">粘贴黄金切片 JSON 数组（支持 <code>slot(opening/middle/ending) / title / source / sourceUrl / timestamp / move / filmingTip / aiReuseExample / transcriptSnippet</code>）：</div>' +
+                '<textarea id="textareaClipJson" class="textarea-field" style="min-height:96px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px;" placeholder=\'[{"slot":"middle","title":"...","source":"林爻","timestamp":"01:10-02:00","move":"..."}]\'></textarea>' +
+                '<div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px; flex-wrap:wrap;">' +
+                  '<button type="button" class="btn-subtle" id="btnCancelClipJson">收起</button>' +
+                  '<button type="button" class="btn-subtle" id="btnAppendClipJson">追加导入</button>' +
+                  '<button type="button" class="btn-primary" id="btnReplaceClipJson">覆盖导入</button>' +
+                '</div>' +
+              '</div>' +
+              filtersHtml +
+              clipListHtml +
+            '</div>';
+
+          sec.querySelectorAll('[data-lib-tab]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              activeLibraryTab = btn.getAttribute('data-lib-tab');
+              renderCoreIdeasSection();
+            });
+          });
+          sec.querySelectorAll('[data-clip-filter]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              activeClipFilter = btn.getAttribute('data-clip-filter');
+              renderCoreIdeasSection();
+            });
+          });
+          const btnToggleAdd = document.getElementById('btnToggleAddClip');
+          if (btnToggleAdd) btnToggleAdd.addEventListener('click', function () {
+            clipAddBoxOpen = !clipAddBoxOpen;
+            if (clipAddBoxOpen) clipJsonBoxOpen = false;
+            renderCoreIdeasSection();
+          });
+          const btnCancelAdd = document.getElementById('btnCancelAddClip');
+          if (btnCancelAdd) btnCancelAdd.addEventListener('click', function () { clipAddBoxOpen = false; renderCoreIdeasSection(); });
+          const btnSaveAdd = document.getElementById('btnSaveAddClip');
+          if (btnSaveAdd) btnSaveAdd.addEventListener('click', function () {
+            const title = (document.getElementById('newClipTitle')?.value || '').trim();
+            const move = (document.getElementById('newClipMove')?.value || '').trim();
+            if (!title && !move) { showToast('至少填一下切片标题或“偷哪一招”'); return; }
+            const newClip = normalizeGoldenClip({
+              id: uid('clip'),
+              slot: document.getElementById('newClipSlot')?.value || 'middle',
+              title: title || move.slice(0, 20),
+              source: document.getElementById('newClipSource')?.value || '自建切片',
+              timestamp: document.getElementById('newClipTs')?.value || '',
+              sourceUrl: document.getElementById('newClipUrl')?.value || '',
+              move: move,
+              filmingTip: document.getElementById('newClipFilm')?.value || '',
+              aiReuseExample: document.getElementById('newClipAi')?.value || '',
+              practiced: false
+            }, 0);
+            state.goldenClips.unshift(newClip);
+            state.goldenClipsSeeded = true;
+            clipAddBoxOpen = false;
+            saveState();
+            renderCoreIdeasSection();
+            if (state.activePillar === 'a') renderCurrentWork();
+            showToast('已加入黄金切片库');
+          });
+
+          const btnToggleCJson = document.getElementById('btnToggleClipJson');
+          if (btnToggleCJson) btnToggleCJson.addEventListener('click', function () {
+            clipJsonBoxOpen = !clipJsonBoxOpen;
+            if (clipJsonBoxOpen) clipAddBoxOpen = false;
+            renderCoreIdeasSection();
+          });
+          const btnCancelCJson = document.getElementById('btnCancelClipJson');
+          if (btnCancelCJson) btnCancelCJson.addEventListener('click', function () { clipJsonBoxOpen = false; renderCoreIdeasSection(); });
+
+          function importClipsFromJson(mode) {
+            const rawStr = (document.getElementById('textareaClipJson')?.value || '').trim();
+            if (!rawStr) { showToast('先粘贴 JSON 数组再导入'); return; }
+            try {
+              const arr = JSON.parse(rawStr);
+              if (!Array.isArray(arr)) { showToast('需要粘贴 JSON 数组（以 [ 开头）'); return; }
+              const parsed = arr.map(function (it, idx) {
+                const norm = normalizeGoldenClip(it, idx);
+                if (norm) norm.id = uid('clip');
+                return norm;
+              }).filter(Boolean);
+              if (parsed.length === 0) { showToast('没有识别到有效的切片字段（title / move）'); return; }
+              state.goldenClips = mode === 'replace' ? parsed : parsed.concat(state.goldenClips);
+              state.goldenClipsSeeded = true;
+              clipJsonBoxOpen = false;
+              saveState();
+              renderCoreIdeasSection();
+              if (state.activePillar === 'a') renderCurrentWork();
+              showToast('已' + (mode === 'replace' ? '覆盖' : '追加') + '导入 ' + parsed.length + ' 块黄金切片');
+            } catch (err) {
+              showToast('JSON 格式解析失败，请检查括号和引号');
+            }
+          }
+          const btnAppendCJ = document.getElementById('btnAppendClipJson');
+          if (btnAppendCJ) btnAppendCJ.addEventListener('click', function () { importClipsFromJson('append'); });
+          const btnReplaceCJ = document.getElementById('btnReplaceClipJson');
+          if (btnReplaceCJ) btnReplaceCJ.addEventListener('click', function () { importClipsFromJson('replace'); });
+
+          const btnResetClips = document.getElementById('btnResetDefaultClips');
+          if (btnResetClips) btnResetClips.addEventListener('click', function () {
+            if (state.goldenClips.length > 0 && !confirm('确定恢复默认的 10 块黄金切片吗？')) return;
+            state.goldenClips = cloneDefaultGoldenClips();
+            state.goldenClipsSeeded = true;
+            editingClipId = null;
+            saveState();
+            renderCoreIdeasSection();
+            if (state.activePillar === 'a') renderCurrentWork();
+            showToast('已恢复 10 块默认黄金切片');
+          });
+
+          sec.querySelectorAll('[data-toggle-clip-practiced]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const id = btn.getAttribute('data-toggle-clip-practiced');
+              const found = state.goldenClips.find(function (c) { return c.id === id; });
+              if (!found) return;
+              found.practiced = !found.practiced;
+              saveState();
+              renderCoreIdeasSection();
+              if (state.activePillar === 'a') renderCurrentWork();
+              showToast(found.practiced ? '已打卡练熟这块黄金切片！' : '已改回待练状态');
+            });
+          });
+          sec.querySelectorAll('[data-toggle-clip-detail]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const id = btn.getAttribute('data-toggle-clip-detail');
+              expandedClipIds[id] = !expandedClipIds[id];
+              renderCoreIdeasSection();
+            });
+          });
+          sec.querySelectorAll('[data-sec-pick-clip]').forEach(function (chk) {
+            chk.addEventListener('change', function () {
+              if (!video) return;
+              const id = chk.getAttribute('data-sec-pick-clip');
+              const pos = video.aGoldenClipIds.indexOf(id);
+              if (chk.checked && pos === -1) video.aGoldenClipIds.push(id);
+              if (!chk.checked && pos !== -1) video.aGoldenClipIds.splice(pos, 1);
+              video.updatedAt = Date.now();
+              saveState();
+              renderCoreIdeasSection();
+              if (state.activePillar === 'a') renderCurrentWork();
+            });
+          });
+          sec.querySelectorAll('[data-edit-clip]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              editingClipId = btn.getAttribute('data-edit-clip');
+              renderCoreIdeasSection();
+            });
+          });
+          sec.querySelectorAll('[data-cancel-edit-clip]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              editingClipId = null;
+              renderCoreIdeasSection();
+            });
+          });
+          sec.querySelectorAll('[data-save-edit-clip]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const id = btn.getAttribute('data-save-edit-clip');
+              const found = state.goldenClips.find(function (c) { return c.id === id; });
+              if (!found) return;
+              const newTitle = (sec.querySelector('[data-edit-clip-title="' + id + '"]')?.value || '').trim();
+              const newMove = (sec.querySelector('[data-edit-clip-move="' + id + '"]')?.value || '').trim();
+              if (!newTitle && !newMove) { showToast('标题和偷学招式不能全为空'); return; }
+              found.slot = sec.querySelector('[data-edit-clip-slot="' + id + '"]')?.value || found.slot;
+              found.title = newTitle || found.title;
+              found.source = (sec.querySelector('[data-edit-clip-source="' + id + '"]')?.value || '').trim() || found.source;
+              found.timestamp = (sec.querySelector('[data-edit-clip-ts="' + id + '"]')?.value || '').trim();
+              found.sourceUrl = safeExternalUrl(sec.querySelector('[data-edit-clip-url="' + id + '"]')?.value || '');
+              found.move = newMove;
+              found.filmingTip = (sec.querySelector('[data-edit-clip-film="' + id + '"]')?.value || '').trim();
+              found.aiReuseExample = (sec.querySelector('[data-edit-clip-ai="' + id + '"]')?.value || '').trim();
+              found.transcriptSnippet = (sec.querySelector('[data-edit-clip-text="' + id + '"]')?.value || '').trim();
+              editingClipId = null;
+              saveState();
+              renderCoreIdeasSection();
+              if (state.activePillar === 'a') renderCurrentWork();
+              showToast('已更新这块黄金切片');
+            });
+          });
+          sec.querySelectorAll('[data-copy-clip]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const id = btn.getAttribute('data-copy-clip');
+              const found = state.goldenClips.find(function (c) { return c.id === id; });
+              if (!found) return;
+              const txt = '【' + found.title + '】（' + found.source + ' ' + found.timestamp + '）\n偷这招：' + found.move +
+                (found.filmingTip ? '\n怎么拍：' + found.filmingTip : '') +
+                (found.aiReuseExample ? '\nAI套用示范：' + found.aiReuseExample : '');
+              copyText(txt, '已复制该切片执行卡');
+            });
+          });
+          sec.querySelectorAll('[data-del-clip]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const id = btn.getAttribute('data-del-clip');
+              state.goldenClips = state.goldenClips.filter(function (c) { return c.id !== id; });
+              state.goldenClipsSeeded = true;
+              state.videos.forEach(function (v) {
+                if (Array.isArray(v.aGoldenClipIds)) {
+                  v.aGoldenClipIds = v.aGoldenClipIds.filter(function (x) { return x !== id; });
+                }
+              });
+              saveState();
+              renderCoreIdeasSection();
+              if (state.activePillar === 'a') renderCurrentWork();
+              showToast('已删除这块黄金切片');
+            });
+          });
+          return;
+        }
+
+        const cnt = ideaCnt;
         const pillClass = cnt >= 8 ? 'pill-sage' : 'pill-accent';
 
         const listHtml = cnt === 0
@@ -4475,7 +5193,7 @@
           '<div class="ideas-card">' +
             '<div class="ideas-head">' +
               '<div class="ideas-title-wrap">' +
-                '<h2 class="ideas-title">我的核心观点金句库</h2>' +
+                libTabsHtml +
                 '<span class="pill ' + pillClass + ' tabular">已攒 ' + cnt + ' / 10 条</span>' +
               '</div>' +
               '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
@@ -4504,6 +5222,13 @@
             '</div>' +
             listHtml +
           '</div>';
+
+        sec.querySelectorAll('[data-lib-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeLibraryTab = btn.getAttribute('data-lib-tab');
+            renderCoreIdeasSection();
+          });
+        });
 
         function handleAddIdea() {
           const inp = document.getElementById('inputNewCoreIdea');
