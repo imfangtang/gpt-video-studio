@@ -1309,15 +1309,42 @@
       min-width: 0;
       flex: 1;
     }
+    .idea-item-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .idea-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .idea-item-source {
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0 6px;
+      border-radius: 999px;
+      line-height: 1.55;
+    }
     .idea-item-text {
       font-family: var(--font-serif);
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--text-main);
-      line-height: 1.55;
+      line-height: 1.58;
       word-break: break-word;
     }
+    .idea-item-usage {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.48;
+    }
     .idea-item-meta {
-      margin-top: 4px;
+      margin-top: 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1326,6 +1353,26 @@
       font-size: 11.5px;
       color: var(--text-muted);
     }
+    .idea-edit-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+    }
+    .idea-edit-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .ideas-json-box {
+      display: none;
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-inset);
+      border: 1px solid var(--border-medium);
+    }
+    .ideas-json-box.is-open { display: block; }
 
     /* =========================================================
        5. 视频墙 (#videoWallSection)
@@ -2060,16 +2107,119 @@
         };
       }
 
+      const DEFAULT_CORE_IDEAS = [
+        {
+          id: 'idea_seed_1',
+          title: '无利不起早',
+          source: '一口新饭',
+          text: '让人坚持下去的从来不是意志力，而是“无利不起早”——以前学不下去，是因为在做别人说该做的事，而不是解决你眼下最急的一个真问题。',
+          usage: '讲为什么收藏了 100 篇 AI 教程还是用不上',
+          tag: '反常识'
+        },
+        {
+          id: 'idea_seed_2',
+          title: '时间田忌赛马',
+          source: '一口新饭',
+          text: '一天里最清醒的“空罐子时间”全给了老板、同事和琐事，下班只剩刷手机的垃圾时间——把好时间自私地抢回来留给自己的项目，才是在跟时间玩田忌赛马。',
+          usage: '讲普通人为什么要拿 AI 接手琐事、抢出自己的成长时间',
+          tag: '核心观点'
+        },
+        {
+          id: 'idea_seed_3',
+          title: '高手都在重复讲那 8–10 句话',
+          source: 'DAN KOE',
+          text: '高手对着镜头口若悬河，不是因为背了整本书，而是他们把 8–10 个反复想透的核心观点，换着故事讲了一百遍。',
+          usage: '破除“对着镜头怕没词”的焦虑，引出如何用 AI 攒自己的观点库',
+          tag: '核心观点'
+        },
+        {
+          id: 'idea_seed_4',
+          title: '表达是拼拼图，不是练文笔',
+          source: 'DAN KOE',
+          text: '写稿、拍视频根本不是在练文笔，而是在把脑子里的碎片拼成完整拼图——想不清的时候别硬憋，拿表达乐高一块块往上搭。',
+          usage: '讲怎么用 AI + 结构乐高把零散想法变成清晰脚本',
+          tag: '核心观点'
+        },
+        {
+          id: 'idea_seed_5',
+          title: '脑子掏空是因为无限输入、零消化',
+          source: 'DAN KOE',
+          text: '没有好点子不是因为你没天赋，而是刷了太多教程却从不消化——停掉盲目追新工具，盯住一个真想解决的项目，好点子自己会撞上来。',
+          usage: '反击 AI 信息焦虑，切入“拿自己做一件真实实验”',
+          tag: '反常识'
+        },
+        {
+          id: 'idea_seed_6',
+          title: '眼睛看会骗你，手抄才会撞见手感',
+          source: '富兰克林 Copywork',
+          text: '眼睛刷 10 遍爆款，大脑只会以为“我都懂了”；只有亲手一字不差地抄一遍、拆一遍，手感才会真正撞见高手怎么下钩子和转折。',
+          usage: '做“AI 30 秒拆解 vs 笨办法手抄 20 分钟”对照组实战视频',
+          tag: '反常识'
+        },
+        {
+          id: 'idea_seed_7',
+          title: '做 1 条硬菜，胜过水 10 条平庸视频',
+          source: 'Paddy Galloway',
+          text: '平台算法是乘数，不是加法——与其水 10 条平庸视频，不如把 10 条的精力砸进 1 条真正让观众看完觉得“真值”的硬菜里。',
+          usage: '定调自己为什么宁可慢一点，也要死磕实测和兑现感',
+          tag: '核心观点'
+        },
+        {
+          id: 'idea_seed_8',
+          title: '靠自我契约硬跨“丑作品期”',
+          source: 'Tom Gregory',
+          text: '普通人练出新本事，靠的不是等准备完美了再开始，而是给自己签一份死契约，硬着头皮把早期丑作品交出来，在真实反馈里边撞墙边改。',
+          usage: '做春节 7 天 / 14 天契约实验、从零磕出长视频的主轴',
+          tag: '亲身踩坑'
+        },
+        {
+          id: 'idea_seed_9',
+          title: '从“搜一道菜”到“主动搜一个人”',
+          source: 'Tim Urban × 小高姐',
+          text: '只教标准步骤，观众做完收藏就走；只有真懂普通人为什么照着做还会失败，别人才会从搜一次答案，变成下次直接来搜你这个人。',
+          usage: '讲为什么坚持真机实测、专门排雷、不吹没测过的功能',
+          tag: '核心观点'
+        },
+        {
+          id: 'idea_seed_10',
+          title: 'AI 替你扛动手苦力，人负责挑剔和判断',
+          source: 'Ali Abdaal × 方糖实测',
+          text: '别指望按一个按钮让 AI 全自动交出神作——AI 最值钱的地方，是替你扛掉最烦的动手苦力，让你把全部精力花在判断“哪儿别扭、该怎么改”上。',
+          usage: '贯穿所有 Codex / AI 实操视频的总观点，稳住 AI 定位',
+          tag: 'AI 用法'
+        }
+      ];
+
+      function normalizeCoreIdea(raw, idx) {
+        if (!raw || typeof raw !== 'object') return null;
+        const text = String(raw.text || raw.quote || '').trim();
+        if (!text) return null;
+        return {
+          id: raw.id ? String(raw.id) : uid('idea'),
+          title: String(raw.title || '').trim(),
+          source: String(raw.source || '').trim(),
+          text: text,
+          usage: String(raw.usage || '').trim(),
+          tag: String(raw.tag || (raw.source ? raw.source : '核心观点')).trim(),
+          createdAt: typeof raw.createdAt === 'number' ? raw.createdAt : (Date.now() - (idx || 0) * 1000)
+        };
+      }
+
+      function cloneDefaultCoreIdeas() {
+        return DEFAULT_CORE_IDEAS.map(function (it, idx) { return normalizeCoreIdea(it, idx); });
+      }
+
       function createEmptyState() {
         return {
           appId: APP_ID,
           schemaVersion: SCHEMA_VERSION,
           studioVersion: 'V2.0',
           seedImported: false,
+          coreIdeasSeeded: true,
           creedMigratedNotice: false,
           creed: Object.assign({}, DEFAULT_CREED),
           targets: DEFAULT_TARGETS.map(function (t) { return Object.assign({}, t); }),
-          coreIdeas: [],
+          coreIdeas: cloneDefaultCoreIdeas(),
           videos: [],
           practices: [],
           experiences: [],
@@ -2427,7 +2577,16 @@
           });
         }
 
-        if (!Array.isArray(next.coreIdeas)) next.coreIdeas = [];
+        if (!Array.isArray(next.coreIdeas)) {
+          next.coreIdeas = cloneDefaultCoreIdeas();
+          next.coreIdeasSeeded = true;
+        } else {
+          next.coreIdeas = next.coreIdeas.map(normalizeCoreIdea).filter(Boolean);
+          if (next.coreIdeas.length === 0 && !next.coreIdeasSeeded) {
+            next.coreIdeas = cloneDefaultCoreIdeas();
+            next.coreIdeasSeeded = true;
+          }
+        }
         if (!Array.isArray(next.practices)) next.practices = [];
         if (!Array.isArray(next.experiences)) next.experiences = [];
         next.videos = Array.isArray(next.videos) ? next.videos.map(ensureVideoShape) : [];
@@ -3191,10 +3350,13 @@
           : '<div class="checklist-row" style="margin:4px 0 6px;">' +
               state.coreIdeas.map(function (idea) {
                 const checked = video.aCoreIdeaIds.indexOf(idea.id) !== -1;
+                const chipLabel = idea.title
+                  ? ('【' + idea.title + '】' + (idea.text.length > 22 ? idea.text.slice(0, 22) + '…' : idea.text))
+                  : (idea.text.length > 34 ? idea.text.slice(0, 34) + '…' : idea.text);
                 return (
                   '<label class="check-chip' + (checked ? ' is-checked' : '') + '">' +
                     '<input type="checkbox" data-pick-idea="' + escapeHtml(idea.id) + '"' + (checked ? ' checked' : '') + ' />' +
-                    '<span>' + escapeHtml(idea.text.length > 34 ? idea.text.slice(0, 34) + '…' : idea.text) + '</span>' +
+                    '<span>' + escapeHtml(chipLabel) + '</span>' +
                   '</label>'
                 );
               }).join('') +
@@ -3765,7 +3927,9 @@
           if (btnInsOutline) btnInsOutline.addEventListener('click', function () {
             const picked = state.coreIdeas.filter(function (i) { return video.aCoreIdeaIds.indexOf(i.id) !== -1; });
             if (picked.length === 0) { showToast('先勾选至少 1 条核心观点'); return; }
-            const block = '【本期核心观点】\n' + picked.map(function (i) { return '- ' + i.text; }).join('\n');
+            const block = '【本期核心观点】\n' + picked.map(function (i) {
+              return '- ' + (i.title ? ('【' + i.title + '】') : '') + i.text + (i.usage ? ('（用途：' + i.usage + '）') : '');
+            }).join('\n');
             video.aLegoOutline = video.aLegoOutline.trim() ? (video.aLegoOutline.trim() + '\n\n' + block) : block;
             video.updatedAt = Date.now();
             saveState();
@@ -4240,8 +4404,11 @@
       }
 
       /* =========================================================
-         9. 核心观点金句库（8–10 条极简卡片）
+         9. 核心观点金句库（8–10 条极简卡片：支持编辑替换 + JSON 批量导入）
          ========================================================= */
+      let editingCoreIdeaId = null;
+      let ideasJsonBoxOpen = false;
+
       function renderCoreIdeasSection() {
         const sec = document.getElementById('coreIdeasSection');
         if (!sec) return;
@@ -4250,20 +4417,50 @@
         const pillClass = cnt >= 8 ? 'pill-sage' : 'pill-accent';
 
         const listHtml = cnt === 0
-          ? '<div style="padding:16px 14px; border:1px dashed var(--border-medium); border-radius:10px; font-size:13px; color:var(--text-muted); text-align:center;">还没记核心观点。把你亲身试过、反复想讲的判断记成一句话（先攒 8–10 条），写稿时直接勾着用。</div>'
+          ? '<div style="padding:16px 14px; border:1px dashed var(--border-medium); border-radius:10px; font-size:13px; color:var(--text-muted); text-align:center;">还没记核心观点。可以点右上角「恢复 10 条默认」或「导入 JSON」，也可以直接写一句存下来。</div>'
           : '<div class="ideas-list">' +
               state.coreIdeas.map(function (idea) {
                 const picked = video && video.aCoreIdeaIds.indexOf(idea.id) !== -1;
+                if (editingCoreIdeaId === idea.id) {
+                  return (
+                    '<div class="idea-item is-picked">' +
+                      '<div class="idea-edit-box">' +
+                        '<div class="idea-edit-row">' +
+                          '<input type="text" class="input-field" style="font-size:12.5px; padding:5px 8px;" data-edit-idea-title="' + escapeHtml(idea.id) + '" placeholder="短标题（如：无利不起早）" value="' + escapeHtml(idea.title || '') + '" />' +
+                          '<input type="text" class="input-field" style="font-size:12.5px; padding:5px 8px;" data-edit-idea-source="' + escapeHtml(idea.id) + '" placeholder="来源（如：一口新饭 / 方糖实测）" value="' + escapeHtml(idea.source || '') + '" />' +
+                        '</div>' +
+                        '<textarea class="textarea-field" style="min-height:66px; font-size:13px; padding:6px 8px;" data-edit-idea-text="' + escapeHtml(idea.id) + '" placeholder="核心硬观点…">' + escapeHtml(idea.text) + '</textarea>' +
+                        '<input type="text" class="input-field" style="font-size:12px; padding:5px 8px;" data-edit-idea-usage="' + escapeHtml(idea.id) + '" placeholder="用途：适合拿来做什么视频/回应什么痛点…" value="' + escapeHtml(idea.usage || '') + '" />' +
+                        '<div style="display:flex; justify-content:flex-end; gap:6px;">' +
+                          '<button type="button" class="btn-subtle" style="padding:2px 9px; font-size:11.5px;" data-cancel-edit-idea="1">取消</button>' +
+                          '<button type="button" class="btn-primary" style="padding:2px 10px; font-size:11.5px;" data-save-edit-idea="' + escapeHtml(idea.id) + '">保存替换</button>' +
+                        '</div>' +
+                      '</div>' +
+                    '</div>'
+                  );
+                }
+                const headHtml = (idea.title || idea.source)
+                  ? '<div class="idea-item-head">' +
+                      (idea.title ? '<span class="idea-item-title">' + escapeHtml(idea.title) + '</span>' : '') +
+                      (idea.source ? '<span class="idea-item-source">' + escapeHtml(idea.source) + '</span>' : '') +
+                    '</div>'
+                  : '';
+                const usageHtml = idea.usage
+                  ? '<div class="idea-item-usage">用途：' + escapeHtml(idea.usage) + '</div>'
+                  : '';
                 return (
                   '<div class="idea-item' + (picked ? ' is-picked' : '') + '">' +
                     (video
                       ? '<input type="checkbox" title="勾选到当前视频" data-sec-pick-idea="' + escapeHtml(idea.id) + '"' + (picked ? ' checked' : '') + ' />'
                       : '') +
                     '<div class="idea-item-body">' +
+                      headHtml +
                       '<div class="idea-item-text">' + escapeHtml(idea.text) + '</div>' +
+                      usageHtml +
                       '<div class="idea-item-meta">' +
-                        '<span>' + escapeHtml(idea.tag || '核心观点') + (picked ? ' · 当前视频已用' : '') + '</span>' +
+                        '<span>' + escapeHtml(picked ? '当前视频已勾选' : (idea.tag || '核心观点')) + '</span>' +
                         '<div style="display:flex; gap:4px;">' +
+                          '<button type="button" class="btn-subtle" style="padding:1px 7px; font-size:11px;" data-edit-idea="' + escapeHtml(idea.id) + '">替换</button>' +
                           '<button type="button" class="btn-subtle" style="padding:1px 7px; font-size:11px;" data-copy-idea="' + escapeHtml(idea.id) + '">复制</button>' +
                           '<button type="button" class="btn-danger-text" style="padding:1px 6px; font-size:11px;" data-del-idea="' + escapeHtml(idea.id) + '">删</button>' +
                         '</div>' +
@@ -4281,10 +4478,23 @@
                 '<h2 class="ideas-title">我的核心观点金句库</h2>' +
                 '<span class="pill ' + pillClass + ' tabular">已攒 ' + cnt + ' / 10 条</span>' +
               '</div>' +
-              '<span style="font-size:12px; color:var(--text-muted);">A · DAN KOE 表达乐高积木，' + (video ? '勾选可直接绑定到「' + escapeHtml(video.title) + '」' : '新建视频后可直接勾选复用') + '</span>' +
+              '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
+                '<span style="font-size:12px; color:var(--text-muted); margin-right:4px;">' + (video ? '勾选直接绑定到「' + escapeHtml(video.title) + '」' : '点「替换」可随时换成自己实战撞出的真观点') + '</span>' +
+                '<button type="button" class="btn-subtle" id="btnToggleIdeasJson" style="font-size:12px; padding:3px 9px;">导入 JSON</button>' +
+                '<button type="button" class="btn-subtle" id="btnResetDefaultIdeas" style="font-size:12px; padding:3px 9px;">恢复 10 条默认</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ideas-json-box' + (ideasJsonBoxOpen ? ' is-open' : '') + '" id="ideasJsonBox">' +
+              '<div style="font-size:12px; color:var(--text-sub); margin-bottom:6px;">粘贴 JSON 数组（支持 <code>title / source / quote(或 text) / usage</code> 字段）：</div>' +
+              '<textarea id="textareaIdeasJson" class="textarea-field" style="min-height:96px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px;" placeholder=\'[{"title":"无利不起早","source":"一口新饭","quote":"...","usage":"..."}]\'></textarea>' +
+              '<div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px; flex-wrap:wrap;">' +
+                '<button type="button" class="btn-subtle" id="btnCancelIdeasJson">收起</button>' +
+                '<button type="button" class="btn-subtle" id="btnAppendIdeasJson">追加导入</button>' +
+                '<button type="button" class="btn-primary" id="btnReplaceIdeasJson">覆盖导入</button>' +
+              '</div>' +
             '</div>' +
             '<div class="ideas-add-row">' +
-              '<input id="inputNewCoreIdea" type="text" class="input-field ideas-add-input" placeholder="记一句你亲身试过、真认同的核心观点（大白话就行）…" />' +
+              '<input id="inputNewCoreIdea" type="text" class="input-field ideas-add-input" placeholder="记一句新的核心观点（或点卡片上的「替换」直接改现有占位条）…" />' +
               '<select id="selectNewIdeaTag" class="select-field" style="width:auto; font-size:13px;">' +
                 ['核心观点', '反常识', '亲身踩坑', 'AI 用法'].map(function (t) {
                   return '<option value="' + t + '">' + t + '</option>';
@@ -4302,10 +4512,14 @@
           if (!txt) { showToast('先写一句核心观点再保存'); if (inp) inp.focus(); return; }
           state.coreIdeas.unshift({
             id: uid('idea'),
+            title: '',
+            source: '方糖自写',
             text: txt,
+            usage: '',
             tag: tagSel ? tagSel.value : '核心观点',
             createdAt: Date.now()
           });
+          state.coreIdeasSeeded = true;
           saveState();
           renderCoreIdeasSection();
           renderCreedAndContinue();
@@ -4317,6 +4531,103 @@
         if (btnAdd) btnAdd.addEventListener('click', handleAddIdea);
         const inpNew = document.getElementById('inputNewCoreIdea');
         if (inpNew) inpNew.addEventListener('keydown', function (e) { if (e.key === 'Enter') handleAddIdea(); });
+
+        const btnToggleJson = document.getElementById('btnToggleIdeasJson');
+        if (btnToggleJson) btnToggleJson.addEventListener('click', function () {
+          ideasJsonBoxOpen = !ideasJsonBoxOpen;
+          renderCoreIdeasSection();
+          if (ideasJsonBoxOpen) {
+            const ta = document.getElementById('textareaIdeasJson');
+            if (ta) ta.focus();
+          }
+        });
+        const btnCancelJson = document.getElementById('btnCancelIdeasJson');
+        if (btnCancelJson) btnCancelJson.addEventListener('click', function () {
+          ideasJsonBoxOpen = false;
+          renderCoreIdeasSection();
+        });
+
+        function importIdeasFromJson(mode) {
+          const ta = document.getElementById('textareaIdeasJson');
+          const rawStr = ta ? ta.value.trim() : '';
+          if (!rawStr) { showToast('先粘贴 JSON 数组再导入'); return; }
+          try {
+            const arr = JSON.parse(rawStr);
+            if (!Array.isArray(arr)) { showToast('需要粘贴 JSON 数组（以 [ 开头）'); return; }
+            const parsed = arr.map(function (item, idx) {
+              const norm = normalizeCoreIdea(item, idx);
+              if (norm) norm.id = uid('idea');
+              return norm;
+            }).filter(Boolean);
+            if (parsed.length === 0) { showToast('没有识别到有效的 quote 或 text 字段'); return; }
+            if (mode === 'replace') {
+              state.coreIdeas = parsed;
+            } else {
+              state.coreIdeas = parsed.concat(state.coreIdeas);
+            }
+            state.coreIdeasSeeded = true;
+            ideasJsonBoxOpen = false;
+            saveState();
+            renderCoreIdeasSection();
+            renderCreedAndContinue();
+            if (state.activePillar === 'a') renderCurrentWork();
+            showToast('已' + (mode === 'replace' ? '覆盖' : '追加') + '导入 ' + parsed.length + ' 条核心观点');
+          } catch (err) {
+            showToast('JSON 格式解析失败，请检查括号和引号');
+          }
+        }
+        const btnAppendJson = document.getElementById('btnAppendIdeasJson');
+        if (btnAppendJson) btnAppendJson.addEventListener('click', function () { importIdeasFromJson('append'); });
+        const btnReplaceJson = document.getElementById('btnReplaceIdeasJson');
+        if (btnReplaceJson) btnReplaceJson.addEventListener('click', function () { importIdeasFromJson('replace'); });
+
+        const btnResetIdeas = document.getElementById('btnResetDefaultIdeas');
+        if (btnResetIdeas) btnResetIdeas.addEventListener('click', function () {
+          if (state.coreIdeas.length > 0 && !confirm('确定用默认的 10 条 V1 占位观点替换当前金句库吗？')) return;
+          state.coreIdeas = cloneDefaultCoreIdeas();
+          state.coreIdeasSeeded = true;
+          editingCoreIdeaId = null;
+          saveState();
+          renderCoreIdeasSection();
+          renderCreedAndContinue();
+          if (state.activePillar === 'a') renderCurrentWork();
+          showToast('已恢复 10 条默认核心观点');
+        });
+
+        sec.querySelectorAll('[data-edit-idea]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            editingCoreIdeaId = btn.getAttribute('data-edit-idea');
+            renderCoreIdeasSection();
+          });
+        });
+        sec.querySelectorAll('[data-cancel-edit-idea]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            editingCoreIdeaId = null;
+            renderCoreIdeasSection();
+          });
+        });
+        sec.querySelectorAll('[data-save-edit-idea]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-save-edit-idea');
+            const found = state.coreIdeas.find(function (i) { return i.id === id; });
+            if (!found) return;
+            const tEl = sec.querySelector('[data-edit-idea-title="' + id + '"]');
+            const sEl = sec.querySelector('[data-edit-idea-source="' + id + '"]');
+            const xEl = sec.querySelector('[data-edit-idea-text="' + id + '"]');
+            const uEl = sec.querySelector('[data-edit-idea-usage="' + id + '"]');
+            const newText = xEl ? xEl.value.trim() : '';
+            if (!newText) { showToast('观点正文不能为空'); return; }
+            found.title = tEl ? tEl.value.trim() : '';
+            found.source = sEl ? sEl.value.trim() : '';
+            found.text = newText;
+            found.usage = uEl ? uEl.value.trim() : '';
+            editingCoreIdeaId = null;
+            saveState();
+            renderCoreIdeasSection();
+            if (state.activePillar === 'a') renderCurrentWork();
+            showToast('已更新这条核心观点');
+          });
+        });
 
         sec.querySelectorAll('[data-sec-pick-idea]').forEach(function (chk) {
           chk.addEventListener('change', function () {
@@ -4336,7 +4647,7 @@
           btn.addEventListener('click', function () {
             const id = btn.getAttribute('data-copy-idea');
             const found = state.coreIdeas.find(function (i) { return i.id === id; });
-            if (found) copyText(found.text, '已复制观点');
+            if (found) copyText((found.title ? ('【' + found.title + '】') : '') + found.text, '已复制观点');
           });
         });
 
@@ -4344,6 +4655,7 @@
           btn.addEventListener('click', function () {
             const id = btn.getAttribute('data-del-idea');
             state.coreIdeas = state.coreIdeas.filter(function (i) { return i.id !== id; });
+            state.coreIdeasSeeded = true;
             state.videos.forEach(function (v) {
               if (Array.isArray(v.aCoreIdeaIds)) {
                 v.aCoreIdeaIds = v.aCoreIdeaIds.filter(function (x) { return x !== id; });
@@ -4534,7 +4846,14 @@
               : state.coreIdeas.map(function (i) {
                   return (
                     '<div class="exp-item">' +
+                      ((i.title || i.source)
+                        ? '<div class="idea-item-head">' +
+                            (i.title ? '<span class="idea-item-title">' + escapeHtml(i.title) + '</span>' : '') +
+                            (i.source ? '<span class="idea-item-source">' + escapeHtml(i.source) + '</span>' : '') +
+                          '</div>'
+                        : '') +
                       '<div class="exp-item-text" style="font-family:var(--font-serif);">' + escapeHtml(i.text) + '</div>' +
+                      (i.usage ? '<div class="idea-item-usage">用途：' + escapeHtml(i.usage) + '</div>' : '') +
                       '<div class="exp-item-meta">' +
                         '<span>' + escapeHtml(i.tag || '核心观点') + ' · ' + escapeHtml(formatTime(i.createdAt)) + '</span>' +
                         '<button type="button" class="btn-danger-text" data-modal-del-idea="' + escapeHtml(i.id) + '">删除</button>' +
