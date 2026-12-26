@@ -1776,9 +1776,34 @@
       .ideas-card { padding: 15px; }
       .ideas-add-input { min-width: 0; }
     }
+    #ft-hub-bar { height: 36px; background: #EFECE4; border-bottom: 1px solid rgba(28, 25, 21, 0.09); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    html[data-theme="dark"] #ft-hub-bar { background: #141312; border-bottom-color: rgba(244, 238, 228, 0.08); }
+    #ft-hub-bar .ft-hub-in { max-width: 1280px; height: 100%; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    #ft-hub-bar .ft-hub-in::-webkit-scrollbar { display: none; }
+    #ft-hub-bar .ft-hub-brand { font-size: 11.5px; font-weight: 600; color: #7A7065; letter-spacing: 0.04em; margin-right: 6px; white-space: nowrap; flex-shrink: 0; }
+    #ft-hub-bar a.ft-hub-tab { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; color: #5C5347; text-decoration: none; border: 1px solid transparent; white-space: nowrap; flex-shrink: 0; transition: all 150ms ease; }
+    #ft-hub-bar a.ft-hub-tab:hover { background: rgba(28, 25, 21, 0.05); color: #1C1915; }
+    #ft-hub-bar a.ft-hub-tab[aria-current="page"] { background: #FFFFFF; color: #1C1915; font-weight: 600; border-color: rgba(28, 25, 21, 0.14); box-shadow: 0 1px 2px rgba(28, 25, 21, 0.05); }
+    html[data-theme="dark"] #ft-hub-bar a.ft-hub-tab { color: #B5ADA2; }
+    html[data-theme="dark"] #ft-hub-bar a.ft-hub-tab:hover { background: rgba(244, 238, 228, 0.07); color: #F5EFE6; }
+    html[data-theme="dark"] #ft-hub-bar a.ft-hub-tab[aria-current="page"] { background: rgba(244, 238, 228, 0.11); color: #F5EFE6; border-color: rgba(244, 238, 228, 0.18); box-shadow: none; }
+    #ft-hub-bar .ft-hub-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    #ft-hub-bar .ft-hub-dot-x { background: #18181B; }
+    html[data-theme="dark"] #ft-hub-bar .ft-hub-dot-x { background: #E4E4E7; }
+    @media (max-width: 600px) { #ft-hub-bar .ft-hub-brand { display: none; } #ft-hub-bar .ft-hub-in { padding: 0 12px; } }
   </style>
 </head>
 <body>
+  <nav id="ft-hub-bar" aria-label="方糖工作台切换">
+    <div class="ft-hub-in">
+      <span class="ft-hub-brand">方糖工作台</span>
+      <a class="ft-hub-tab" href="https://imfangtang.github.io/fangtang-philosophy/"><span class="ft-hub-dot" style="background:#3730A3;"></span>总纲</a>
+      <a class="ft-hub-tab" href="https://imfangtang.github.io/x-week-52/"><span class="ft-hub-dot ft-hub-dot-x"></span>X</a>
+      <a class="ft-hub-tab" href="https://imfangtang.github.io/douyin-gpt-wall/"><span class="ft-hub-dot" style="background:#C9761A;"></span>抖音图文</a>
+      <a class="ft-hub-tab" href="https://imfangtang.github.io/gpt-video-studio/" aria-current="page"><span class="ft-hub-dot" style="background:#D9483B;"></span>抖音视频台</a>
+      <a class="ft-hub-tab" href="https://imfangtang.github.io/codex-course-wall/"><span class="ft-hub-dot" style="background:#12634F;"></span>课程</a>
+    </div>
+  </nav>
 
   <!-- 存储异常提示条 -->
   <div id="storageAlert" class="storage-alert" role="alert">
