@@ -1776,7 +1776,8 @@
       .ideas-card { padding: 15px; }
       .ideas-add-input { min-width: 0; }
     }
-    #ft-hub-bar { height: 36px; background: #EFECE4; border-bottom: 1px solid rgba(28, 25, 21, 0.09); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    #ft-hub-bar { position: sticky; top: 0; z-index: 50; height: 36px; background: #EFECE4; border-bottom: 1px solid rgba(28, 25, 21, 0.09); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    .topbar { top: 36px !important; }
     html[data-theme="dark"] #ft-hub-bar { background: #141312; border-bottom-color: rgba(244, 238, 228, 0.08); }
     #ft-hub-bar .ft-hub-in { max-width: 1280px; height: 100%; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
     #ft-hub-bar .ft-hub-in::-webkit-scrollbar { display: none; }
